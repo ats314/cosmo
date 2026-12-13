@@ -142,9 +142,13 @@ try {
   assert.equal(state.ringIndex, ring + 1, 'a real downward swipe did not move to the inner ring');
   solarJourney(state, 'after intro skip');
   const before = state;
-  await page.waitForTimeout(400);
+  /* A software-rendered CI frame can take longer than any fixed pause. Wait for
+     the loop itself; a stopped loop still fails, at the timeout below. */
+  await page.waitForFunction(from => window.COSMO_APP.snapshot().engineUpdates >= from + 3,
+    before.engineUpdates, { timeout: 20000 }).catch(() => {});
   const after = await snapshot(), updates = after.engineUpdates - before.engineUpdates;
-  assert(updates > 0, 'the Phaser loop stopped');
+  assert(updates > 0, `the Phaser loop stopped (state ${after.state}, updates ${before.engineUpdates}->${after.engineUpdates}, `
+    + `steps ${before.steps}->${after.steps}, frames ${before.frames}->${after.frames}, errors ${JSON.stringify(errors)})`);
   assert(Math.abs((after.steps - before.steps) - updates) <= 1, 'simulation is not stepping once per Phaser update');
   assert(Math.abs((after.frames - before.frames) - updates) <= 1, 'a second render loop is active');
   assert(Math.abs((after.background.classicDraws-before.background.classicDraws)-(after.frames-before.frames))<=1,
