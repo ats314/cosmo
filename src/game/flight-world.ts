@@ -99,6 +99,18 @@ uniform vec3 uVoyagePower,uVoyageForce,uVoyageCue;
 uniform sampler2D uVoyageEarth;
 uniform float uVoyageEarthReady;
 ${VOYAGE_SHADER}
+// The playfield is a stage inside the scenery. Within the outer orbit the
+// world is quieter, and its warm colours give way: gold belongs to the stars
+// the player collects and red to the threats, so neither may be spent on a
+// planet behind them. The living sky applies the same rule to itself.
+vec3 voyageStage(vec3 color,float radius){
+  float stage=0.62*(1.0-smoothstep(1.04,1.60,radius));
+  float value=dot(color,vec3(0.299,0.587,0.114));
+  float peak=max(color.r,max(color.g,color.b))+0.02;
+  float warm=clamp((color.r-color.b)/peak,0.0,1.0),red=clamp((color.r-color.g)/peak,0.0,1.0);
+  color=mix(color,vec3(value)*vec3(0.86,0.94,1.12),min(0.96,stage*(warm*0.90+red*0.75)));
+  return color*(1.0-stage*(0.52+0.22*warm));
+}
 void main(){
   vec2 pixel=vec2(gl_FragCoord.x/uBufferSize.x,1.0-gl_FragCoord.y/uBufferSize.y)*uSize;
   float radius=length((pixel-uOuterCenter)/uRadii);
@@ -112,8 +124,10 @@ void main(){
     }
     vec3 color=scene.rgb;
     color=voyageResponseColor(color,pixel,uSize);
-    float arena=smoothstep(0.28,0.48,radius)*(1.0-smoothstep(1.0,1.22,radius));
-    color=pow(max(color,vec3(0.0)),vec3(0.86))*(1.0-arena*0.20);
+    // A photographic shoulder keeps a sunlit limb or a molten river from
+    // clipping to a flat white patch.
+    color=vec3(1.0)-exp(-max(color,vec3(0.0))*1.5);
+    color=voyageStage(color,radius);
     gl_FragColor=vec4(color,scene.a);return;
   }
   if(vStyle.x>3.5){

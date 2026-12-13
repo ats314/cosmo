@@ -58,6 +58,35 @@ Internal provenance, dimensions and hashes live in docs/art/catalog.json.
 Record the source and permitted use of every new asset. The procedural scene
 also works when textures are unavailable.
 
+### Light, and the stage inside it
+
+The sky reaches the player at its authored brightness. The glow canvas is
+additive light with honest coverage; it must never lay an opaque pane over
+the scenery (an earlier build did, and every nebula and planet arrived at
+under half its painted value). Check a real composited frame, not one layer.
+
+Each destination is lit by one sun, and the tour makes its distance visible:
+Mercury is nearly full and harsh, Earth half lit with city lights across its
+night side, Saturn's rings cast a shadow on the globe and the globe casts one
+back across the rings, and Neptune is a thin blue crescent with the Sun
+reduced to the brightest star. Terminators are soft, atmospheres scatter
+forward at the limb, oceans carry a specular glint, and night sides hold a
+little ambient light so no world becomes a black hole in the frame. Jupiter
+and Saturn share one jet-stream model; Mars has maria, a canyon scar and
+polar caps; Pelagic is an ocean world with luminous shallows; Crystal Reach is
+faceted from true cellular geometry; Ember Sea runs ridged lava rivers. The
+stellar nursery is a lit gas wall with eroded pillars and a young cluster;
+the galactic centre is a shadow inside a Doppler-bright disc with a lensed
+arch. These are materials and light, not new mechanics.
+
+The playfield is a stage inside that sky. Within the outer orbit both sky
+layers dim, and warm or red scenery additionally loses its saturation toward
+a cool neutral, easing back to full colour between 1.04 and 1.60 outer radii.
+Outside the stage a crimson nebula stays crimson. Inside it, saturated gold
+belongs to collectible stars and saturated red to threats, whatever the
+destination's palette. This is how a vivid sky and the colour contracts
+coexist; do not solve a readability problem by dimming the whole frame.
+
 The comet disturbs persistent orbital currents. Long dust filaments retain
 the travelled path briefly; a committed turn redirects them and a successful
 hop bends their flow into the new lane. Share that movement across the dust,

@@ -18,6 +18,22 @@ See [the repository guide](../../README.md) for build and native-shell commands.
 The current sky uses `SKY_ARENA_CALM = 0.62` and `GL_MOTION = 1.0`.
 Values in the historical record below belong to earlier rendering systems.
 
+`SKY_ARENA_CALM` now drives a stage, not a faint band. After the tone map,
+`GL_FS` computes `stage = uCalm * (1 - smoothstep(1.04, 1.60, r / outerRadius))`,
+desaturates warm and red scenery toward a cool neutral by
+`stage * (0.90*warm + 0.75*red)` (capped at 0.96), then multiplies by
+`1 - stage * (0.52 + 0.22*warm)`. `voyageStage()` in `flight-world.ts` applies
+the same rule to the destination pass with the same 0.62, and `skyCalm()`
+keeps the Canvas fallback's value dimming in step. Change all three together.
+
+The glow chain's composite shader writes coverage equal to its brightest
+channel into a premultiplied, alpha-enabled context. Canvas2D then adds it
+with `'lighter'` at `FX_A`. With an opaque glow canvas that same draw also
+added `FX_A` of opaque black alpha to every pixel of the transparent
+foreground, which hid 55 % of the WebGL sky beneath it. Empty glow must stay
+transparent; `fxcheck.mjs` and `rendercheck.mjs` still own glow energy and
+alignment.
+
 See [Awe, motion, release](../design/direction.md). Eight procedural worlds
 combine distinct planet, ring and cloud geometry with stable stars. Unmarked
 alpha textures add material detail; opaque background plates do not replace

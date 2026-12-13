@@ -95,9 +95,14 @@ otherwise. `pressure` is `skyCharge()`.
   by `(1-planetMask)` so no star sits on the opaque world, and *stretched
   radially* by `1+hyper*2` during a hypernova with a `1/stretch` energy
   correction so the streak conserves light.
-- **The calm band** (`9662-9664`): `col *= 1 - uCalm*inside*outside*0.38`.
-  With `SKY_ARENA_CALM = 0.62` the deepest attenuation in the play annulus is
-  23.6 %.
+- **The stage** (after the tone map): `stage = uCalm * (1 -
+  smoothstep(1.04, 1.60, rr/outerRadius))`. Warm and red scenery is mixed
+  toward a cool neutral by `stage*(0.90*warm + 0.75*red)`, capped at 0.96, and
+  the result is multiplied by `1 - stage*(0.52 + 0.22*warm)`. With
+  `SKY_ARENA_CALM = 0.62` a neutral sky inside the outer orbit keeps 67.8 % of
+  its value and a fully warm one 54.1 %. `voyageStage()` in `flight-world.ts`
+  and `skyCalm()` apply the same rule to the destination pass and the Canvas
+  fallback. This replaced a 0.38 annulus band that sat before the tone map.
 - **Black hole darkening** (`9665-9666`): `eclipse = smoothstep(amp)`, then
   `col *= 1 - blackhole*eclipse*0.62*exp(-rr^2/0.20)`.
 - **Tone map** (`9669-9671`): `1 - exp(-col*1.35)`, a +/-0.001 hash dither, and

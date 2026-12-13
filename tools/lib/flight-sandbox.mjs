@@ -88,6 +88,8 @@ export function flightSandbox(source, seed, { reducedMotion = false, flightEnabl
     get lastFlightFrame() { return lastFlightFrame; },
     state() { return run('JSON.stringify({G,PLAY,MU,BH,FIN,PAUSE,pd,SWIPE_MODE,CH,CHOFF,PENT,RADII,COL,SKY,RINGS,LV,UPG,TIERS,WORLDS})'); },
     fingerprint() { return { state: this.state(), rng: randomCalls, audio: audio.copy().digest('hex'), audioCalls, store: JSON.stringify(store) }; },
-    functionHash(name) { return createHash('sha256').update(run(`${name}.toString()`)).digest('hex'); },
+    // Line endings are a checkout setting, not behaviour: a fixture recorded on a
+    // CRLF working copy must still describe the same function on an LF one.
+    functionHash(name) { return createHash('sha256').update(run(`${name}.toString()`).replace(/\r\n/g, '\n')).digest('hex'); },
   };
 }

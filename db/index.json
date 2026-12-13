@@ -1,14 +1,14 @@
 {
   "schema": "db/ONTOLOGY.md",
-  "builtFromCommit": "01a3a25",
+  "builtFromCommit": "bebef16",
   "fingerprints": {
-    "src/game/runtime.js": "dcb8dc53d1998943",
-    "src/game/contracts.ts": "acc35d3fb2676d39",
-    "src/scenes/CosmoScene.ts": "ba54a0a1b6856a82",
-    "MECHANICS.md": "643c52d1f441f66c",
-    "docs/invariants.md": "db1443044bea8380",
-    "docs/harnesses.md": "1ca1a5f7392a9c71",
-    "public/art/manifest.json": "1e4026b2cd6dab99"
+    "src/game/runtime.js": "29074d98d912109c",
+    "src/game/contracts.ts": "7bd12c6dc2173615",
+    "src/scenes/CosmoScene.ts": "c72ee260388bedb0",
+    "MECHANICS.md": "f4063d7dfcdb58c7",
+    "docs/invariants.md": "f380e8abfc832f90",
+    "docs/harnesses.md": "f2b03305f234bb4d",
+    "public/art/manifest.json": "0cf78c8362b33db0"
   },
   "totals": {
     "records": 854,

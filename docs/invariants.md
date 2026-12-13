@@ -94,6 +94,14 @@ contracts; historical implementations are not permanent design restrictions.
   living scene. Preserve a coherent fallback.
 - Current controls are SKY_ARENA_CALM = 0.62 and GL_MOTION = 1.0. Threats must
   remain readable in the arena. Hue is free; obscuring hazards is not.
+- The arena is a stage. Inside the outer orbit the living sky, the destination
+  pass and the Canvas fallback dim together, and warm or red scenery loses its
+  saturation, returning to full colour by 1.60 outer radii. Saturated gold and
+  red inside the stage belong to stars and threats. The three implementations
+  (`GL_FS`, `voyageStage`, `skyCalm`) share one rule.
+- Foreground layers composited over the sky must be transparent where they
+  are empty. The glow canvas carries coverage equal to its light; an opaque
+  additive layer dims everything beneath the game canvas.
 - Coordinate scene responses through bounded event envelopes. Black hole and
   major releases outrank pickups and ordinary orbits. Reset across runs. Use
   motion and material response, not full-field flashes or beat-driven light

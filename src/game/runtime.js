@@ -9705,9 +9705,6 @@ void main(){
         uAccent.z*(1.0-planetMask)*0.88*starFade/stretch;
     }
   }
-  float inside=1.0-smoothstep(uArena.x+0.008,uArena.x+0.065,rr);
-  float outside=smoothstep(max(0.0,uArena.y-0.055),uArena.y,rr);
-  col*=1.0-uCalm*inside*outside*0.38;
   float eclipse=amp*amp*(3.0-2.0*amp);
   col*=1.0-blackhole*eclipse*0.62*exp(-rr*rr/0.20);
   if(uFlightMode>0.5){
@@ -9725,6 +9722,21 @@ void main(){
   /* Soft photographic shoulder protects highlights without clipping a sun
      into a white patch. Positive space colour survives every morph. */
   col=vec3(1.0)-exp(-max(col,0.0)*1.35);
+  /* THE PLAYFIELD IS A STAGE INSIDE THE SKY. Within the outer orbit the sky
+     is quieter, and its WARM colours give way first: gold is the colour of
+     the stars the player collects and red is the colour of what kills them,
+     so neither may be spent on a nebula behind them. A cool sky keeps most of
+     its light; an orange or crimson one is led toward a dark neutral where
+     the rings are, and returns in full outside them. The flyby worlds apply
+     the identical rule (voyageStage), so a planet crossing the arena dims
+     with the cloud it is crossing. Applied after the shoulder, in display
+     space, so both layers meet the same numbers. */
+  float stage=uCalm*(1.0-smoothstep(1.04,1.60,rr/max(uArena.x,0.001)));
+  float stageValue=dot(col,vec3(0.299,0.587,0.114));
+  float stagePeak=max(col.r,max(col.g,col.b))+0.02;
+  float stageWarm=clamp((col.r-col.b)/stagePeak,0.0,1.0),stageRed=clamp((col.r-col.g)/stagePeak,0.0,1.0);
+  col=mix(col,vec3(stageValue)*vec3(0.86,0.94,1.12),min(0.96,stage*(stageWarm*0.90+stageRed*0.75)));
+  col*=1.0-stage*(0.52+0.22*stageWarm);
   col+=(hash21(gl_FragCoord.xy)-0.5)*0.002;
   gl_FragColor=vec4(max(col,vec3(0.004,0.006,0.012)),1.0);
 }
@@ -9865,8 +9877,10 @@ function skyCloud(x,y){
 function skyCalm(x,y){
   const rr=Math.hypot(x-(cx-W*0.5)/H,(y-((H-cy)-H*0.5)/H)/Math.max(0.2,AY));
   const sm=(a,b,v)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return f*f*(3-2*f);};
-  const outer=radiusOf(0)/H,inner=radiusOf(G.nRings-1)/H;
-  return 1-SKY_ARENA_CALM*0.38*(1-sm(outer+0.008,outer+0.065,rr))*sm(Math.max(0,inner-0.055),inner,rr);
+  const outer=radiusOf(0)/H;
+  /* the fallback sky takes the stage's light level; its palette is already
+     drawn from the cool end of each world */
+  return 1-SKY_ARENA_CALM*0.52*(1-sm(1.04,1.60,rr/Math.max(outer,0.001)));
 }
 function drawCalmSky(){
   skyStep(0);
@@ -10252,7 +10266,17 @@ void main(){
   ab=vec2(ab.x/uAsp,ab.y);
   vec3 c=vec3(texture2D(uMid,uv+ab).r,texture2D(uMid,uv).g,texture2D(uMid,uv-ab).b)*uMidW;
   c+=vec3(texture2D(uWide,uv+ab*1.7).r,texture2D(uWide,uv).g,texture2D(uWide,uv-ab*1.7).b)*uWideW;
-  gl_FragColor=vec4(max(c,0.0),1.0);
+  /* THE GLOW IS LIGHT, NOT A PANE OF GLASS. This canvas is composited onto the
+     transparent game canvas with 'lighter', which adds ALPHA as well as
+     colour. Written out opaque, every frame laid a uniform 55% black veil
+     over the separate sky canvas beneath: the whole living sky, its planets
+     and nebulae, reached the player at 45% of the brightness it was authored
+     and pixel-checked at, and only the wormhole card (which erases the
+     foreground) ever showed its real colour. Coverage is the brightest
+     channel, a valid premultiplied pixel on every browser: where there is
+     no glow there is no coverage, and the sky shows through untouched. */
+  c=max(c,0.0);
+  gl_FragColor=vec4(c,min(1.0,max(c.r,max(c.g,c.b))));
 }`;
 function fxInit(){
   try{
@@ -10262,7 +10286,7 @@ function fxInit(){
     /* preserveDrawingBuffer, because this canvas is READ with drawImage
        rather than composited by the browser: without it the drawing buffer
        is allowed to be empty by the time anything asks for it */
-    const o={antialias:false,alpha:false,depth:false,stencil:false,preserveDrawingBuffer:true};
+    const o={antialias:false,alpha:true,premultipliedAlpha:true,depth:false,stencil:false,preserveDrawingBuffer:true};
     const g=cv.getContext('webgl',o)||cv.getContext('experimental-webgl',o);
     /* the stubbed canvas in the harness answers every property with a
        function, so feature-detection has to check RESULTS, not existence */

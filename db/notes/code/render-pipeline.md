@@ -75,7 +75,11 @@ on the way into a permanent fallback.
 
 - **GPU path** — `fxRender(bloomC, bw, bh)` (10291) uploads the bright buffer and
   runs a six-target, three-scale separable gaussian (`bw → bw>>1 → bw>>2`) then
-  `FX_COMP` composites mid and wide with radial chromatic aberration.
+  `FX_COMP` composites mid and wide with radial chromatic aberration and
+  writes coverage equal to its brightest channel. The glow context is
+  alpha-enabled and premultiplied: the 2D `'lighter'` composite therefore adds
+  light without adding opaque alpha over the transparent game canvas, which
+  an `alpha:false` context did at `FX_A` across the whole frame.
   `FX_A = 0.55`, `FX_MIDW = 0.62`, `FX_WIDEW = 0.85`, `FX_SPREAD = 1.15`,
   `FX_AB = 0.0045` (10073–10086). `FX_BLUR` zero-weights out-of-bounds taps
   because WebGL1 has no `CLAMP_TO_BORDER` and edge-clamped taps reflected light

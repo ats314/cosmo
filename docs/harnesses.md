@@ -61,6 +61,15 @@ and landscape. COSMO_SHOTS does the same for rendercheck's gameplay states.
 COSMO_INDEX optionally points rendercheck at a prior self-contained HTML
 artifact for an explicit visual comparison.
 
+flightcheck hashes protected functions over LF-normalized source, so the
+fixture holds on any checkout line-ending setting. Its seeded trajectories
+hash the whole serialized state, which includes decorative particle
+velocities. Those differ in their last digit between Node 22 and Node 24 at
+four power checkpoints (`power-scorch`, `power-slip`, `power-trail`,
+`black-hole-opening`); the random stream, audio schedule and storage match on
+both. The fixture is recorded for Node 24, which is what CI runs. Run
+flightcheck on Node 24 before treating a trajectory failure as behavioural.
+
 ## What the existing regression guards protect
 
 smoke exercises real handlers instead of calling gameplay actions directly

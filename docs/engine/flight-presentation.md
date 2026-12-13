@@ -94,7 +94,17 @@ Canvas2D still draws gameplay and UI above the WebGL scenery. The shader's
 spheres, ring plane and moons have their own spatial depth, but hazards and
 the comet do not share that 3D geometry or a collision/depth buffer with them.
 Their original projected positions and interaction rules remain authoritative.
-Decorative depth must preserve the arena's readability.
+Decorative depth must preserve the arena's readability. The destination pass
+tone-maps its colour and then applies `voyageStage()`, the same stage rule the
+living sky uses: dimmer inside the outer orbit, warm and red scenery
+desaturated there, full colour beyond 1.60 outer radii. A world may fill the
+frame; it may not compete with a star or a threat for gold or red.
+
+`voyage-world.ts` lights every destination from one per-chapter sun direction.
+Phase, ring shadows, limb scattering, specular oceans, emissive night sides
+and the moons all derive from it, so a handoff between two chapters blends two
+complete lighting setups. It reads the same uniforms as before; no gameplay
+value was added to the copied frame.
 
 Tidal siphons with new boosts or fuel rewards are not part of this graphics
 change. The existing Starfall and power behavior remain authoritative.
@@ -103,7 +113,12 @@ change. The existing Starfall and power behavior remain authoritative.
 
 `flightcheck.mjs` provides protected-function and seeded-runtime comparisons
 against the `dd9bbaa` fixture: 191 functions and 11 tuning tables, including
-audio events, random consumption, pointer controls and storage. This protects
+audio events, random consumption, pointer controls and storage. Function
+hashes are taken over LF-normalized source, so a CRLF checkout and an LF one
+describe the same function. The seeded trajectories include transient
+particle floats and are recorded for the CI runtime, Node 24; Node 22 differs
+in those floats at four power checkpoints while its random stream, audio
+schedule and storage still match. This protects
 the presentation pass from changing that baseline; it does not establish
 equivalence to the game before earlier gameplay changes.
 `enginecheck.mjs` exercises the built root application through Phaser. The
