@@ -75,6 +75,10 @@ try {
     return route.abort();
   });
   const page = await context.newPage(), errors = [];
+  /* The resume count-in alone is about 180 frames. A software-rendered CI
+     frame can take most of a second, so waits are sized for frames, not for
+     a desktop GPU's seconds. A state that never arrives still fails. */
+  page.setDefaultTimeout(240000);
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(origin);
   await page.waitForFunction(() => window.COSMO_APP && typeof window.COSMO_APP.snapshot === 'function');
