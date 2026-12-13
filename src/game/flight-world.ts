@@ -104,7 +104,7 @@ ${VOYAGE_SHADER}
 // the player collects and red to the threats, so neither may be spent on a
 // planet behind them. The living sky applies the same rule to itself.
 vec3 voyageStage(vec3 color,float radius){
-  float stage=0.62*(1.0-smoothstep(1.04,1.60,radius));
+  float stage=0.62*(1.0-0.14*uVoyagePower.x)*(1.0-smoothstep(1.04,1.60,radius));
   float value=dot(color,vec3(0.299,0.587,0.114));
   float peak=max(color.r,max(color.g,color.b))+0.02;
   float warm=clamp((color.r-color.b)/peak,0.0,1.0),red=clamp((color.r-color.g)/peak,0.0,1.0);

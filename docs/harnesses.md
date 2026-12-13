@@ -70,6 +70,11 @@ four power checkpoints (`power-scorch`, `power-slip`, `power-trail`,
 both. The fixture is recorded for Node 24, which is what CI runs. Run
 flightcheck on Node 24 before treating a trajectory failure as behavioural.
 
+rendercheck skips, loudly, when it finds no browser. A local `npm test` that
+prints the skip has not measured a frame. Set `COSMO_CHROME` to a Chromium
+binary and confirm `RENDERCHECK OK` before pushing a rendering change; CI
+never skips it.
+
 ## What the existing regression guards protect
 
 smoke exercises real handlers instead of calling gameplay actions directly

@@ -9731,7 +9731,9 @@ void main(){
      the identical rule (voyageStage), so a planet crossing the arena dims
      with the cloud it is crossing. Applied after the shoulder, in display
      space, so both layers meet the same numbers. */
-  float stage=uCalm*(1.0-smoothstep(1.04,1.60,rr/max(uArena.x,0.001)));
+  /* Earned orbital pressure lifts the stage's own light a little: the charge
+     toward Starfall is visible where the player is looking, and bounded. */
+  float stage=uCalm*(1.0-0.14*uLive.z)*(1.0-smoothstep(1.04,1.60,rr/max(uArena.x,0.001)));
   float stageValue=dot(col,vec3(0.299,0.587,0.114));
   float stagePeak=max(col.r,max(col.g,col.b))+0.02;
   float stageWarm=clamp((col.r-col.b)/stagePeak,0.0,1.0),stageRed=clamp((col.r-col.g)/stagePeak,0.0,1.0);

@@ -82,7 +82,9 @@ arch. These are materials and light, not new mechanics.
 The playfield is a stage inside that sky. Within the outer orbit both sky
 layers dim, and warm or red scenery additionally loses its saturation toward
 a cool neutral, easing back to full colour between 1.04 and 1.60 outer radii.
-Outside the stage a crimson nebula stays crimson. Inside it, saturated gold
+As Starfall charge builds, the stage's light lifts by up to 14 %, so earned
+pressure is visible where the player is looking. Outside the stage a crimson
+nebula stays crimson. Inside it, saturated gold
 belongs to collectible stars and saturated red to threats, whatever the
 destination's palette. This is how a vivid sky and the colour contracts
 coexist; do not solve a readability problem by dimming the whole frame.

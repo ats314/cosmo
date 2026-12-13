@@ -19,7 +19,8 @@ The current sky uses `SKY_ARENA_CALM = 0.62` and `GL_MOTION = 1.0`.
 Values in the historical record below belong to earlier rendering systems.
 
 `SKY_ARENA_CALM` now drives a stage, not a faint band. After the tone map,
-`GL_FS` computes `stage = uCalm * (1 - smoothstep(1.04, 1.60, r / outerRadius))`,
+`GL_FS` computes `stage = uCalm * (1 - 0.14*charge) * (1 - smoothstep(1.04, 1.60, r / outerRadius))`,
+where `charge` is the Starfall pressure the sky already receives,
 desaturates warm and red scenery toward a cool neutral by
 `stage * (0.90*warm + 0.75*red)` (capped at 0.96), then multiplies by
 `1 - stage * (0.52 + 0.22*warm)`. `voyageStage()` in `flight-world.ts` applies
