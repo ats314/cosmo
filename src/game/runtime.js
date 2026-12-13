@@ -10769,6 +10769,7 @@ function draw(){
      The save stack still grows by one per thrown frame, but since we never
      read from it without our own matching save, the orphaned entries are
      inert — they cost a few bytes of browser memory and nothing else. */
+  skyRemember();
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.globalAlpha=1;
   ctx.globalCompositeOperation='source-over';
@@ -11360,6 +11361,7 @@ function draw(){
        scrim used to reach 80% black while the death was still happening. */
     ctx.fillStyle='rgba(6,9,19,'+(Math.min(1,Math.max(0,G.t-G.deadT-0.45)/0.35)*0.80).toFixed(3)+')';
     ctx.fillRect(0,0,W,H);
+    drawSkyMemory();
   }
   drawHUD();
   drawMute();
@@ -11373,6 +11375,85 @@ function draw(){
   // white impact frame is drawn above the world or its controls.
 }
 
+/* THE SKY REMEMBERS YOU. Every star caught in a run becomes a point of light,
+   and the result card is framed by the constellation that run drew: angle is
+   where on the orbit the star was caught, distance from the centre is when,
+   and a line joins stars caught in one unbroken streak. No two runs draw the
+   same sky.
+
+   This is an observer. It reads G.embers, which the game already counts, from
+   the draw path and keeps its record outside G, so it adds nothing to the
+   simulation, the save, the random stream or the audio schedule. It consumes
+   no randomness: a harness frame and a player frame draw the same thing. */
+const SKYMEM={seen:0,pts:[]};
+const SKYMEM_CAP=720,SKYMEM_TINT=['#fff1c9','#c9fff2','#ffe2b8','#cfe6ff','#e6d2ff','#ffdcc4'];
+function skyRemember(){
+  if(LAB.on){SKYMEM.seen=G.embers;return;}
+  if(G.embers<SKYMEM.seen){
+    /* the counter restarts with every level; only a run that carries nothing
+       forward is a new sky */
+    if(!(G.carryTime>0))SKYMEM.pts.length=0;
+    SKYMEM.seen=G.embers;
+  }
+  if(G.state!=='playing'){SKYMEM.seen=G.embers;return;}
+  while(SKYMEM.seen<G.embers){
+    SKYMEM.seen++;
+    if(SKYMEM.pts.length<SKYMEM_CAP)
+      SKYMEM.pts.push({a:G.angle,ring:effRing(),rings:G.nRings,lv:G.level,
+        at:(G.carryTime||0)+G.t-G.started,hot:G.combo});
+  }
+}
+function drawSkyMemory(){
+  const pts=SKYMEM.pts,n=pts.length;
+  if(LAB.on||n<3)return;
+  const td=G.t-G.deadT,still=RM||G.deadSkip;
+  const fade=still?1:Math.max(0,Math.min(1,(td-0.8)/0.5));
+  if(fade<=0)return;
+  const reveal=still?1:Math.max(0,Math.min(1,(td-0.8)/2.2));
+  const wide=W>H*1.25,top=safeTop;
+  const rx=(wide?0.47:0.455)*W,ry=wide?(H-top-safeBot)*0.47:Math.min(H*0.43,W*0.98);
+  const my=wide?top+(H-top-safeBot)/2:cy;
+  const place=(p,i)=>{
+    const f=(i+0.5)/n,lane=p.rings>1?(p.ring/(p.rings-1)-0.5):0;
+    const rad=0.60+0.40*Math.sqrt(f)-lane*0.05;
+    return [cx+Math.cos(p.a)*rx*rad,my+Math.sin(p.a)*ry*rad];
+  };
+  ctx.save();
+  ctx.lineCap='round';
+  let prev=null;
+  const shown=Math.max(1,Math.ceil(n*reveal));
+  /* streak lines first, so every star sits on top of its own thread */
+  ctx.strokeStyle='#bfe9ff';ctx.lineWidth=Math.max(1,1.1*u);
+  ctx.globalAlpha=0.36*fade;
+  ctx.beginPath();
+  for(let i=0;i<shown;i++){
+    const p=pts[i],q=place(p,i);
+    if(prev&&p.lv===prev.p.lv&&p.at-prev.p.at<0.9&&angDist(p.a,prev.p.a)<0.9){
+      ctx.moveTo(prev.q[0],prev.q[1]);ctx.lineTo(q[0],q[1]);
+    }
+    prev={p,q};
+  }
+  ctx.stroke();
+  for(let i=0;i<shown;i++){
+    const p=pts[i],q=place(p,i);
+    /* the newest few arrive bright and settle, so the eye follows the drawing */
+    const fresh=still?0:Math.max(0,1-(shown-1-i)/Math.max(6,n*0.05))*(reveal<1?1:0);
+    const big=Math.min(1,(p.hot-1)/5),r=(1.5+1.5*big+1.6*fresh)*u;
+    ctx.fillStyle=SKYMEM_TINT[(p.lv-1)%SKYMEM_TINT.length];
+    ctx.globalAlpha=(0.10+0.08*big+0.10*fresh)*fade;
+    ctx.beginPath();ctx.arc(q[0],q[1],r*3.4,0,TAU);ctx.fill();
+    ctx.globalAlpha=Math.min(1,(0.66+0.30*big+0.3*fresh))*fade;
+    ctx.beginPath();ctx.arc(q[0],q[1],r,0,TAU);ctx.fill();
+    if(big>0.55||fresh>0.5){
+      const l=r*3.2;
+      ctx.globalAlpha=Math.min(1,0.30+0.3*fresh)*fade;
+      ctx.fillRect(q[0]-l,q[1]-0.5*u,l*2,1*u);ctx.fillRect(q[0]-0.5*u,q[1]-l,1*u,l*2);
+    }
+  }
+  ctx.globalAlpha=0.78*fade;ctx.textAlign='center';
+  text('YOUR SKY  ·  '+n+(n>=SKYMEM_CAP?'+':'')+' STARS CAUGHT',cx,top+(wide?30:40)*u,10*u,'700','#a9c6dc',1.8*u);
+  ctx.restore();
+}
 function drawShieldBtn(){
   if(G.state!=='playing'||G.intro)return;
   const r=shieldRect(),midY=r.y+r.h/2,has=G.shields>0;

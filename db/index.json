@@ -1,12 +1,12 @@
 {
   "schema": "db/ONTOLOGY.md",
-  "builtFromCommit": "c73d1e1",
+  "builtFromCommit": "05baccb",
   "fingerprints": {
-    "src/game/runtime.js": "282477b892564277",
+    "src/game/runtime.js": "dfe6d733f775a49a",
     "src/game/contracts.ts": "7bd12c6dc2173615",
     "src/scenes/CosmoScene.ts": "c72ee260388bedb0",
     "MECHANICS.md": "f4063d7dfcdb58c7",
-    "docs/invariants.md": "f380e8abfc832f90",
+    "docs/invariants.md": "8e72bae91e60b690",
     "docs/harnesses.md": "410b98f6247ba749",
     "public/art/manifest.json": "0cf78c8362b33db0"
   },

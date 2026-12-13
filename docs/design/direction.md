@@ -26,6 +26,13 @@ static passage. This presentation pass preserves the tuned pressure curves
 and existing music; further balance and musical work should evaluate stress
 during actual play, particularly the later levels.
 
+The sky remembers a run. Every star caught becomes a point of light, and the
+result card is framed by the constellation that run drew: angle is where on
+the orbit the star was caught, distance from the centre is when, brightness
+is the multiplier it was caught at, tint is the level, and a line joins stars
+caught in one unbroken streak. It is drawn from an observer outside the
+simulation and the save; it holds one run and is not a record or an atlas.
+
 The owner wants a striking premium
 space arcade with clear movement and powerful earned releases. Earlier
 playtest quotes remain evidence; an agent's chosen remedy is not a permanent

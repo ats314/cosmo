@@ -99,6 +99,10 @@ contracts; historical implementations are not permanent design restrictions.
   saturation, returning to full colour by 1.60 outer radii. Saturated gold and
   red inside the stage belong to stars and threats. The three implementations
   (`GL_FS`, `voyageStage`, `skyCalm`) share one rule.
+- The run constellation (`SKYMEM`) is an observer. It reads `G.embers` from the
+  draw path, lives outside `G`, consumes no randomness, schedules no audio and
+  writes no storage. It clears when a run starts with nothing carried, never
+  records lab activity, and is capped at 720 stars.
 - Foreground layers composited over the sky must be transparent where they
   are empty. The glow canvas carries coverage equal to its light; an opaque
   additive layer dims everything beneath the game canvas.
