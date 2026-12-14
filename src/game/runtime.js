@@ -2800,7 +2800,9 @@ function bedTick(dt){
      is explicit that a crossfade would read as a transition between two songs
      rather than as the floor dropping away, and coming back is the opposite
      gesture — daylight, not another cut */
-  BED.g.gain.setTargetAtTime(lvl*mul,t,bhActive()?0.05:(playing?0.9:0.5));
+  /* Away, the floor stays down — written here because this is the only writer
+     of BED.g, and a second one is how a pad gets stuck. */
+  BED.g.gain.setTargetAtTime(AWAY?0.005:lvl*mul,t,AWAY?0.08:(bhActive()?0.05:(playing?0.9:0.5)));
   G.pay=(MU&&MU.pay>0)?MU.pay/PAY:0;
   /* floor at 520: below that a phone speaker reproduces little of it, and the
      opening minutes would be silent on the device this actually ships to */
@@ -2852,7 +2854,15 @@ function duckBed(amount,rel){
   A.bed.gain.setTargetAtTime(amount,t,0.02);
   A.bed.gain.setTargetAtTime(1,t+0.09,rel||0.35);
 }
+/* THE APP IS NOT IN FRONT. Set by runtimePause — a backgrounded app, a
+   blurred window, native Back — and cleared only by ensureAudio, which is to
+   say by the player touching the game again. It has to be a standing fact and
+   not a one-time gesture: pauseAudio takes the pad down once, and off a live
+   run nothing holds it there, so the very next frame's bedTick brought the
+   title screen's idle pad back behind a hidden app. */
+let AWAY=false;
 function ensureAudio(){
+  AWAY=false;
   try{
     if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
     /* 'interrupted' is WebKit-only and is where a phone call, Siri or an alarm
@@ -12626,6 +12636,7 @@ function runtimePause(){
     const at=PAUSE.at;PAUSE.resumeT=0;PAUSE.cool=0;pauseGame();
     if(at)PAUSE.at=at;
   }else pauseAudio();
+  AWAY=true;
   pd=null;
 }
 function runtimeResume(){

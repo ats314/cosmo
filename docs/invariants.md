@@ -49,7 +49,9 @@ contracts; historical implementations are not permanent design restrictions.
   src/game/runtime.js remains JavaScript; do not claim complete type coverage.
 - Pause freezes before G.t advances. The pause screen does not become a new
   gameplay state. Held input is released; scheduled sound and continuous pads
-  are silenced. Native/background resume does not silently resume a live run.
+  are silenced. Native/background resume does not silently resume a live run. Off a live run the
+  pad also stays down for as long as the app is away, and returns only on the
+  player's next touch; bedTick remains the one writer of the pad level.
 - Count-in animation uses frame time; paused duration uses performance.now().
   A locked phone may produce no frames. Clamping a stalled frame must not
   erase measured wall-clock pause time.

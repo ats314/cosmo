@@ -12,6 +12,7 @@ import { verifyFlightTransitions } from './lib/flight-transitions.mjs';
 import { verifyVoyageRendering } from './lib/voyage-checks.mjs';
 import { verifyVoyageBackground } from './lib/voyage-background.mjs';
 import { verifySolarVoyage } from './lib/voyage-solar.mjs';
+import { verifyAwayAudio } from './lib/away-audio.mjs';
 import { createFlightWorld } from '../src/game/flight-world.ts';
 
 const root = new URL('../', import.meta.url);
@@ -119,6 +120,7 @@ if (record) {
   await writeFile(new URL('work/web-flight-baseline/nonvisual-hashes.json', root), JSON.stringify({ sourceSHA256: fixture.sourceSHA256, functions: fixture.functions, constants: fixture.constants }, null, 2) + '\n');
   console.log(`FLIGHT BASELINE RECORDED: ${Object.keys(fixture.functions).length} functions, ${constantNames.length} tuning tables, ${frames} original frames`);
 } else {
+  console.log(`AWAY AUDIO OK  ${verifyAwayAudio(source)} cases: title, level picker, lab picker and a live run stay silent while backgrounded and return on the player's touch`);
   const voyage = verifyVoyageRendering(source);
   console.log(`VOYAGE OK  ${voyage.routeSamples} destination/viewport samples, ${voyage.exits} real upgrade exits with no live-play wormhole; copied route, held clocks, reduced motion, reset; max ${voyage.maxVertices}/12500 vertices`);
   const background = verifyVoyageBackground(source);
