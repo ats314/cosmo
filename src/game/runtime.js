@@ -4675,6 +4675,24 @@ function firstShardAt(){return 4.5+8.5*rookie();}
 /* Embers land on a random ring but you can only reach the one you are on,
    so both the cap and the spawn rate scale with ring count. Without this,
    adding a ring silently cuts your scoring rate while raising difficulty. */
+/* ---------- THE BREATH ----------
+   From level 4 the board held eight or more armed shards for about half of
+   every minute and two or fewer for a tenth of it (measured with a bot that
+   turns and changes rings: 46-58% and 10%). That is not a hard game so much as
+   an unrelieved one, and the direction asks for skill WITHOUT sustained
+   stress. Lowering the cap would have flattened the peaks, which are the
+   skill; this leaves them exactly as tall and puts air between them.
+
+   Every BREATH_PERIOD seconds of a level, the last BREATH_REST are a rest: no
+   new red arrives, the shards already standing play out their own few seconds,
+   and stars arrive faster, so the lull is a harvest rather than a wait. It
+   runs on the level's own clock, so it is the same shape every time and can
+   be learned. Levels 1-3 do not have it: their boards already rest. */
+const BREATH_LEVEL=4,BREATH_PERIOD=30,BREATH_REST=9,BREATH_STARS=1.7;
+function breathing(){
+  if(LAB.on||G.intro||bhActive()||(G.level||1)<BREATH_LEVEL)return false;
+  return age()%BREATH_PERIOD>=BREATH_PERIOD-BREATH_REST;
+}
 function emberCap(){return Math.min(12,Math.round((3.5+dl()*0.004)*G.nRings));}
 function emberGap(){return Math.max(0.30,(1.35-dl()*0.003)/G.nRings);}
 
@@ -8520,10 +8538,11 @@ function update(dt){
      interrupted. BH.t already runs on real dt (bhTick is called with dt);
      the thing it drives now agrees with it about what a second is. */
   const bdt=BH.phase===2?dt:sdt;
-  G.starT-=bdt;
+  const rest=breathing();
+  G.starT-=bdt*(rest?BREATH_STARS:1);
   if(G.starT<=0&&!FIN.on&&!starfallActive()&&G.stars.length<emberCap()){spawnStar();G.starT=emberGap()*rand(0.75,1.4);}
   G.spikeT-=bdt;
-  if(G.teach<=0&&!FIN.on&&!starfallActive()&&G.spikeT<=0&&age()>=firstShardAt()&&G.spikes.length<shardCap()){
+  if(G.teach<=0&&!FIN.on&&!starfallActive()&&!rest&&G.spikeT<=0&&age()>=firstShardAt()&&G.spikes.length<shardCap()){
     spawnSpike();
     G.spikeT=spawnGap()*rand(0.85,1.15);
   }

@@ -99,6 +99,28 @@ written-as-a-number-not-a-rule failure:
   centrepiece could never arm again — 420s of strong play armed exactly
   three. The drop always re-arms now; the audio record has the economy.
 
+## The back half rests
+
+Measured with a bot that turns and changes rings like a player (three seeds,
+about a hundred seconds each), levels 4-6 held eight or more shards on the
+board for 46-58% of the time and two or fewer for 10%. Level 3 was 14% and
+12%. The later levels were not harder in their peaks so much as unrelieved,
+and the direction asks for skill without sustained stress.
+
+From level 4, the last 9 seconds of every 30 on the level's clock are a rest
+(`BREATH_PERIOD`, `BREATH_REST`, `breathing()`): no new shard is spawned, the
+ones standing play out their own lives, and the star timer runs 1.7x
+(`BREATH_STARS`), so the lull is a harvest. The shard cap, arrival rate and
+speed are untouched, so the peaks are as tall as before. After the change the
+same bot measures 31-33% crowded and 28-33% calm on levels 4-6, and the mean
+board drops from 7.1-8.0 shards to about 5.7.
+
+Levels 1-3, the lab, the intro and the black hole never rest. The window is a
+fixed shape on the level clock, not a reaction to how the player is doing, so
+it can be learned and it cannot be farmed. Whether nine in thirty is the right
+proportion is a playtest question; the three constants are the dial.
+`tools/lib/breath.mjs` holds the shape.
+
 ## One mode, and the table that survives it
 
 ### CHILL is retired for now
