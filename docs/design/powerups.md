@@ -35,7 +35,7 @@ frontier; future levels may introduce further mechanics.
   a first-ever run, before the player knows what a shield is for, was the
   firehose's loudest sentence. The shimmer still marks the state either way.
 - **Magnet** (white/violet horseshoe) - nearby stars visibly curve into the
-  comet for 10 seconds, or 16 with LONG MAGNET. The field reaches 110 scale
+  comet for 10 seconds, or 16 with LONG MAGNET. The field reaches 140 scale
   units and can collect from the current or an adjacent ring. Each captured
   star follows a 0.38-second curved flight toward the moving comet, then uses
   the normal star contact, combo and score path. Red hazards are unaffected.
@@ -152,14 +152,14 @@ frontier; future levels may introduce further mechanics.
   danger.
 - **Slipstream** (cyan) - 12 seconds of rewarded ring changes, or 18 with
   LONG SLIPSTREAM. Each successful player hop converts non-saucer shards in
-  a modest destination arc (0.48 radians either side of the landing angle)
+  a generous destination arc (0.72 radians either side of the landing angle)
   into stars on that destination ring. The landing gains 0.4s grace, at most
   once per 0.8s, so rapid hops cannot maintain immunity. An invalid swipe and
   black-hole gravity do not trigger it.
 - **Star Trail** (gold) - nine marked bonus stars form a route ahead in the
   current travel direction, alternating between the current ring and an
   adjacent ring. They wait 16 seconds, or 24 with LONG STAR TRAIL. Each uses
-  normal collection and combo scoring plus four points; collecting in order
+  normal collection and combo scoring plus eight points; collecting in order
   is an invitation, not a requirement. A later pickup replaces the old route.
   Red stays on the board, so following the route is an active choice.
 - **Black Hole** (violet-blue) - an optional dangerous event. During the
@@ -203,6 +203,24 @@ the shares renormalised proportionally. The shield-pity rule is unchanged:
 never more than three placements without one. That rule is evaluated before
 black-hole guarantees and rare rolls, so optional events cannot postpone it.
 
+### Stronger by reach, not by length
+
+The owner asked for stronger powers. Durations belong to the draft (SLOW
+WORLD, LONG MAGNET, DEEP BURN and the rest say a number of seconds on the
+tile), so the base orbs were strengthened in what they do per second instead:
+
+| Dial | Was | Now |
+|---|---|---|
+| `MAGNET_RANGE` | 110 | 140 |
+| `SLIP_ARC` (each side of the landing) | 0.48 rad | 0.72 rad |
+| `STAR_ROUTE_BONUS` (per marked star) | +4 | +8 |
+| Seconds between orbs, before the difficulty trim | 10-15 | 8-12 |
+
+The six-second floor between orbs, the shield-pity rule, every guarantee and
+every upgrade tile are unchanged. The magnet ring and the slipstream preview
+arcs read the same constants, so what the player is shown is what the rule
+does. These are untested by hand; they are the dials to turn after a playtest.
+
 ### Every power is recognisable with the sound off
 
 Captured side by side in December 2026, eight of the ten powers produced the
@@ -226,7 +244,7 @@ shield's six plates fly apart.
 | Hypernova | Dashes stream along the lane in the direction of travel; a bow wave stands ahead of the comet |
 | Mirror | A dashed line through the centre joins the comet to its reflection |
 | Scorch | Embers rise from the sectors of the wake that are actually burning |
-| Slipstream | The arc a hop would clear rides on each neighbouring ring at the rule's own 0.48-radian half-width |
+| Slipstream | The arc a hop would clear rides on each neighbouring ring at the rule's own 0.72-radian half-width |
 | Star Trail | The route flows toward its far end and the next star wears a reticle |
 | Nova | The conversion front gains a soft band and an inner echo at its exact radius |
 

@@ -1334,8 +1334,8 @@ try {
     const route0 = st('G.stars[0].a');
     if (!(route0 > 0 && route0 < 1)) throw new Error('star trail did not begin ahead of the comet');
     st('G.angle=G.stars[0].a;update(0)');
-    if (st('G.score') !== 5 || st('G.combo') !== 1 || st('G.stars.length') !== 8)
-      throw new Error('a route star did not pay the normal combo plus its four-point bonus');
+    if (st('G.score') !== 9 || st('G.combo') !== 1 || st('G.stars.length') !== 8)
+      throw new Error('a route star did not pay the normal combo plus its eight-point bonus');
     st("G.upg.longtrail=1"); pickup('trail');
     if (!st('G.stars.length===9&&G.stars.every(s=>s.life===24)'))
       throw new Error('a new star trail did not replace its old route with the upgraded lifetime');

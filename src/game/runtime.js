@@ -5239,7 +5239,7 @@ function effRing(){return G.hopP<0.5?G.hopFromI:G.ringI;}
 /* Magnet stars have one screen-space position shared by contact, crystal,
    bloom and route drawing. Coordinates are in scale units around the hub, so
    resize cannot strand a captured star in the old viewport. */
-const MAGNET_RANGE=110,MAGNET_SECS=10,MAGNET_FLIGHT=0.38;
+const MAGNET_RANGE=140,MAGNET_SECS=10,MAGNET_FLIGHT=0.38;
 function starfallFlightPos(s,at){
   const target=posAt(s.a,radiusOf(s.ring)),f=s.flight;
   if(!f)return target;
@@ -6006,8 +6006,8 @@ const MIRROR_BEATS=16;
    The burn is stored per ring as a ring of sectors rather than as a list of
    arcs, because sectors cannot overlap, cannot leak, and cost one array. */
 const SCORCH_SECS=8, BURN_SECT=72, BURN_LIFE=2.6;
-const SLIP_SECS=12,SLIP_ARC=0.48,SLIP_GRACE=0.4,SLIP_COOL=0.8;
-const STAR_ROUTE_N=9,STAR_ROUTE_SECS=16,STAR_ROUTE_BONUS=4;
+const SLIP_SECS=12,SLIP_ARC=0.72,SLIP_GRACE=0.4,SLIP_COOL=0.8;
+const STAR_ROUTE_N=9,STAR_ROUTE_SECS=16,STAR_ROUTE_BONUS=8;
 function burnIdx(a){return ((Math.floor(((a%TAU)+TAU)%TAU/TAU*BURN_SECT))%BURN_SECT+BURN_SECT)%BURN_SECT;}
 function burning(ring,a){
   return !!(G.burn&&G.burn[ring]&&G.burn[ring][burnIdx(a)]>0);
@@ -8562,7 +8562,7 @@ function update(dt){
        real. The black hole's own !bhActive() gate is the same line and needs
        no lab case: nothing spawns during the mode, and the next one is armed
        about three seconds after the horizon closes. */
-    G.powT=spawnPow()?(LAB.on?rand(2.2,3.6):Math.max(6,rand(10,15)-dl()*0.02)):0.5;
+    G.powT=spawnPow()?(LAB.on?rand(2.2,3.6):Math.max(6,rand(8,12)-dl()*0.02)):0.5;
   }
 
   const er=effRing();

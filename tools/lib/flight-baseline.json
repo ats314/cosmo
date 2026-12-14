@@ -182,7 +182,7 @@
     "duty": "865c1a6b4cc0ea3c11a28ff355da72e8098b581471863aeaa14ffed3fa6bab1e",
     "armed": "cef96b4708364e8daff5558be491cde7be797e3c358fe5a4782fc82053120e42",
     "updateSpikes": "e358b2a71f92c2d61e031183c81219f71189cbb27b90fef1da480462785b4119",
-    "update": "37d1b2762ebd73fb2c292ed7174a32d4e623963f4ed57a9874adc342dfd542ab",
+    "update": "3676fb7a1f33fc5cfba7f4c7ca3cdba09979eaae2a73907a9cd9160b09869b56",
     "artifactPoly": "5b722202926f35447d4ca9ade43129f57f6091021f3df2d223283ef3da4b07ef",
     "artifactStarPoints": "0946e447181c671136b17a87a321cbeb183cfd19a58aadc6ba703ef4427d1b7d",
     "artifactGlow": "9013398b3f8e087f223031c98478e9b098e56534549e6ba0b62a8233447c8551",
@@ -546,52 +546,52 @@
         "store": "bc58bf8b40c8ed67cbebbb4d2320cd455c6a58262f8d2131a380565fdf56e933"
       },
       "power-trail": {
-        "state": "ceae74fb84278bae6881458720383ff6c1111c0ac441c18abe70b6c37365faa6",
+        "state": "21f9578c854edd228f86a800604614281113309f64fdaba6058fa387f29dafa2",
         "rng": 209929,
-        "audio": "3f91a5023647b7266e2a524a34f3792e5f91e29a687689a5b3808f0132833cf1",
+        "audio": "6cea9a7bd0874184b9b70fc11971a01b7acddb27f08b98edc81e5381066785d9",
         "audioCalls": 15082,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "starfall-active": {
-        "state": "88cbebaf3885c7d5d928eb6f31cc20b4edfd7e161cec515e94e8a55a5fb3ee90",
-        "rng": 211261,
-        "audio": "a92a9c7b642e9cef743738f39d1dc306e7d27cad503ff3670dba669581162b45",
-        "audioCalls": 18386,
+        "state": "c8f66c6e89772d4e47f16742be1813df283883016a22a352b7e456ed0d89558d",
+        "rng": 211205,
+        "audio": "c38bc73682aa95acb1fc23c949e6ac22d0caa5ac0d7ee38b7728956bd8aa3129",
+        "audioCalls": 18408,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "black-hole-opening": {
-        "state": "0a527c138b3510e00656b8fed562a341686e7d4b4171c6d2db04547b2a8c84e6",
-        "rng": 211352,
-        "audio": "96b92e1547e10d4c5b94d9ba5f884515c8b45105f89c8391996dcd30b7b8eea1",
-        "audioCalls": 19497,
+        "state": "23fba2450eceeee5ddf59ea6d06640ea961b2fce98604238c25e78b1f4961a7c",
+        "rng": 211303,
+        "audio": "158856a81a644f9099ba12ed8acaa7116c0f5cd064ec3cde0fb75ed69a635575",
+        "audioCalls": 19519,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "black-hole-inner-charge": {
-        "state": "b4a41e5528ef045f251646fdd6ba962a76992dc8cce567e0f52cc39eef225d9a",
-        "rng": 211802,
-        "audio": "e5e78b17bc2fd68139bf818a12b18a93d900cc782bcdcc38f65f7d36810a4d95",
-        "audioCalls": 24370,
+        "state": "9bff4565c9bba3b50e385ce61063582efee6857a5e3f5e57e8edbeafe114193f",
+        "rng": 211746,
+        "audio": "558b814056e88b6c299bdd47447c11f8167b9e15c6e3840e5d3d6dfc1b0dab1b",
+        "audioCalls": 24392,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "black-hole-escape-and-reward-resume": {
-        "state": "3a9a05301e140559afdf30460d839671db4101068a419d198894daacfc0a3247",
-        "rng": 212098,
-        "audio": "ae4408b7993ad5fb008a16d9ff1f2257d91300f6133a8f3371ec0f60b181364e",
-        "audioCalls": 26201,
+        "state": "944fbfebec31c1dbfbc08d0e58637017ca32cabcc5071cf87ad0e3542cf513ac",
+        "rng": 212036,
+        "audio": "e2eff7268e844085f7bfa7851e1c1af28ba04324c945e5ad730da4e6ff99ecd4",
+        "audioCalls": 26223,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "death": {
-        "state": "30ea4801499dc1b92ddbf4b3677c0ef018ff8d21772927e5493b29ff3b334cf3",
-        "rng": 212268,
-        "audio": "3b70a877a25ae1406c3edd430119f97777e2b163d5025eec3f051b1af38cf7db",
-        "audioCalls": 26769,
+        "state": "08cffaf79acb5f8217f814e23d517eed70d62661040ae2dc86b36cae77618716",
+        "rng": 212206,
+        "audio": "dcb2a4b70c046d1aa3115e986f513a6e414a985a4d39a01e9af45b60b5a7f9a9",
+        "audioCalls": 26791,
         "store": "6c4e5dd9fc1fe93d1fd4c7bbd577e9ab0e87e020a529194b1cde2a2089c8861e"
       },
       "retry": {
-        "state": "409358b0b6deef19326641d48a62bff4eb0866596f10c7c3a774b98a46ed22c8",
-        "rng": 212268,
-        "audio": "954649795993efe4791880ca1e50a3869b91f2a11735cafe768afb2d6985f7a3",
-        "audioCalls": 27099,
+        "state": "d24313609030589ac1a92c57f15cf7681b226ae6e40c08ecf6b20c78c48f6194",
+        "rng": 212206,
+        "audio": "a5d7db3ac44725f0e796194042fc3005423a69fe94a71105b191d2b5af1e1c30",
+        "audioCalls": 27121,
         "store": "6c4e5dd9fc1fe93d1fd4c7bbd577e9ab0e87e020a529194b1cde2a2089c8861e"
       }
     },
@@ -905,79 +905,79 @@
         "store": "4504f87b4d94f479b4310fc69788747fec632a4526f067dc1146007c104d1101"
       },
       "power-hyper": {
-        "state": "409dca7429290bcdb7604258d4cf5ed8d6529fbe6d3ba56b33adb53faa350a07",
+        "state": "6a95de9ec8dda42dcc2e66b64f99ac2decd84f581e1dec15c01c305626c29b0a",
         "rng": 208641,
         "audio": "7be57429d84d381790f38b2c2e2de9d814b7d95e18d00b67b7f171bb494a7ddc",
         "audioCalls": 13343,
         "store": "ddbeb9dba603c44512a53906d0ecbf35b042da137fba81c0df41b2695f918675"
       },
       "power-mirror": {
-        "state": "4a22a480a1ad0c03d205504b3b9475881f5bdc54e815a4b38dc340bdc0bf65c0",
-        "rng": 208717,
-        "audio": "d50172487bd9aadb61afc8618d6ceb3202f347216462fd07479f32f7befebcc4",
-        "audioCalls": 13816,
+        "state": "0a1316a3f34a6c13595191ed65dd2ad324300b9844d0b32abefa74a0757a8951",
+        "rng": 208773,
+        "audio": "1723d849cff3f720ec33769d8c353a229bd2c4009579b999ef029902b39c54e5",
+        "audioCalls": 13895,
         "store": "7026013bc2c2209b920bc7b6940c2759484c35c460d3ff265bb8aa1cbb96a2d4"
       },
       "power-scorch": {
-        "state": "ff2a59de70e4fe4014f4297af3a308e51e693efc15a32fd4fa71cddf9ff67149",
+        "state": "24bd244d041074f0b17f50cfc23f0e1be0fb54246b497e999837be799615515a",
         "rng": 208853,
-        "audio": "ab675f40650906bbd3294fb3b4e55fc1b36de04d74cacab32411ad125ff1cdb9",
+        "audio": "b7e2fc4b1cc2ee863c4ff6bee2f62126795da2e506fa0a60f2a63bb1d285b17d",
         "audioCalls": 14238,
         "store": "fe846a734047b095b6c6f009f4ae495f00af9e8dcac7308334008bbfc8ed6393"
       },
       "power-slip": {
-        "state": "f93845f2ca587f200634b7396ba26f3e378aaf143c1fad6bd4adf4d58ee90667",
+        "state": "8f933dcbcf67c2829b20eeaa8e8c198ab017c8a54eddd78ec14911f1a23da498",
         "rng": 208917,
-        "audio": "27ee237bcb9cd5f28dc7c64167042017b13061bd36b9ca8832a88799eed932fc",
+        "audio": "ecefb121cf2e7f98bd551f7e0fec86ea683f00e3c5e9aabd46c30fa6deff1da3",
         "audioCalls": 14731,
         "store": "b1f6b10083ed48e4d1241ba60ea0bb1a9fcaaeb4aa0629f46d89b052591d5442"
       },
       "power-trail": {
-        "state": "e15ab8402a9f2dbebe342cafee21e09f07e911b239f33f4b79a368f784ea5ded",
+        "state": "d2d30b13109a9b31aa8ab919fd818b66e8710dd5dc731f98cf0618c44456faad",
         "rng": 208977,
-        "audio": "7a585fe7d815307f69ff360e676a1690a26bec07876a68fd93a5c3fe08be4255",
+        "audio": "b263eb269a36291b598bd9c12a1b70eee6192150806f62accd2813abae2e96d0",
         "audioCalls": 15007,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "starfall-active": {
-        "state": "6ccc758e5cd47a5c388fb1c76a58d3611199d113e236585124d0dd3a41daf5ed",
+        "state": "36e1a39b72460dc3c5fd3fb09274c4511a98551a981b6dd1c3a81de189098d45",
         "rng": 209705,
-        "audio": "c2c77bb98388439b726eaf4e3f74036a7cc83d98f19fd6a0af89eb64e1f40b9b",
-        "audioCalls": 18082,
+        "audio": "ff63857d81fbac4d261778558bc886221e9377bf193712a7f2ebd509cb9fe76f",
+        "audioCalls": 18112,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "black-hole-opening": {
-        "state": "23a68e5d8223c6e25a2e4cb3242728f95c49ea3869a79a88aa20362329953bd8",
+        "state": "98f2aa93809dff1714626d0dccc5baf3fb15fc5838bc3736d4a68df21a946a23",
         "rng": 209705,
-        "audio": "8ec870b7114eb8069f3be544155e4d0af81588141efbb74071fb91c10930d443",
+        "audio": "0e1818016192637a330e8544baec50111b69478c4814a4f338100e9433f62174",
         "audioCalls": 19283,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "black-hole-inner-charge": {
-        "state": "5891fad7ac259ca56d3911b1243738604158ae5848cb755090eba0a1a3ebb854",
+        "state": "ceb86529c5d8e82d70214c2f6b25147ee4751291d488bb99c4ed1cef98426cf4",
         "rng": 209705,
-        "audio": "3a5c1fb8c9d74fa23bf031a6825ba9807b0c08d5254d4e31daca1ec3c3e557f4",
+        "audio": "7f65e4fc37cafeb2f3dc45f858145032178333e9810ec2acb56f847dd4a49a1b",
         "audioCalls": 24096,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "black-hole-escape-and-reward-resume": {
-        "state": "c9ddca22682036dd210613683aeb781e77b6b41014fc325acf93b230d63d5362",
+        "state": "db718d96e1238a9b34729d6af8f39d5f3993b09315b885b1b812e542f14e482e",
         "rng": 209761,
-        "audio": "a3eecc38e32bfde95355afa5a85391b4d0af0c71e005df8804e2e9eafdda4396",
+        "audio": "dafdfdcda449e58442e0765efba860e51c4896c020a8bc9d76ec06e8d8111a82",
         "audioCalls": 25906,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "death": {
-        "state": "fa1238a3fdaff89e03faab1297776031e5d0c29e94a3ac2c4dd80ed496031522",
+        "state": "ae8bcfab640d6a44a1620b11686560fa2c927ef0a7754f577526a424d1f75efb",
         "rng": 209929,
-        "audio": "1987fc9b56094545180a25566506e321a04d308a5173f1bb47855f47a0608acc",
+        "audio": "42566995e62692a4e36298a6c2af587259bbdddc9c6e0760e5e0b8bce754045e",
         "audioCalls": 26488,
         "store": "a42a928fd7b7b9809f48d879a2a54e3ed30b892f412836a9aa59605713228783"
       },
       "retry": {
-        "state": "ff8e59b927f8811e35cd21ece0db16b695275a87872c1fda38df55c373215a36",
+        "state": "092b8cbddf75c2c29a9f17b2e0f67e0944405a1ef4399641e24589ca7833db96",
         "rng": 209929,
-        "audio": "53fce032a82f2947e748672c3a1d3842d4de61436be77be8dfc2452feeed2c9c",
+        "audio": "3fa5bd875111be832dc0883f466b58c0c6a820257f7526ac473ca0edac2bd9c8",
         "audioCalls": 26818,
         "store": "a42a928fd7b7b9809f48d879a2a54e3ed30b892f412836a9aa59605713228783"
       }
