@@ -185,9 +185,9 @@ filing it there would either break that guard or hollow it out.
 
 `tools/cloudcheck.mjs` is the harness for everything on this page. It runs the
 real function handlers against an in-memory store whose operations interleave,
-and the real runtime against an intercepted fetch. It proves the logic; it does
-not prove the deployed store honours conditional writes, which only a deployed
-function can show.
+and the real runtime against an intercepted fetch. It proves the logic, not the deployed store;
+that was checked by hand against production on December 14, 2026, and should
+be checked again after any change to the blob library or the store.
 
 ## What is left open
 
