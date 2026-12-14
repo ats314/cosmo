@@ -1,0 +1,43 @@
+/* The power presentation layer is an observer: it must notice every grant,
+   draw from its own random stream, and leave the simulation exactly as it
+   found it. Whether it looks good is the owner's call, not this file's. */
+import assert from 'node:assert/strict';
+import { flightSandbox } from './flight-sandbox.mjs';
+
+const GRANTS = [
+  ['slow-mo', 'G.slow=6;G.slowD=6'],
+  ['magnet', 'G.spot=10;G.spotD=10'],
+  ['hypernova', 'G.hyper=5;G.hyperD=5;G.hyperGlow=1'],
+  ['mirror', 'G.mirror=6;G.mirrorD=6;G.mirrorA=G.angle+Math.PI'],
+  ['scorch', 'G.scorch=8;G.scorchD=8'],
+  ['slipstream', 'G.slip=12;G.slipD=12'],
+  ['nova', 'G.novas.push({x:cx,y:cy,r:30,life:1})'],
+  ['shield gained', 'G.shields=Math.min(2,G.shields)+1'],
+  ['shield spent', 'G.shields=Math.max(1,G.shields)-1'],
+  ['star trail', 'layStarTrail()'],
+];
+
+export function verifyPowerFx(source) {
+  let cases = 0;
+  for (const reducedMotion of [false, true]) {
+    for (const [name, grant] of GRANTS) {
+      const rig = flightSandbox(source, 311, { reducedMotion });
+      rig.run('ensureAudio();startGame();G.nRings=3;G.ringI=1;G.hopFromI=1;G.hopP=1;G.shields=2');
+      for (let i = 0; i < 20; i++) { rig.step(); rig.render(); }
+      assert.equal(rig.run('PFX.surges.length'), 0, `${name}: a surge with nothing granted`);
+      rig.run(grant);
+      const before = rig.fingerprint();
+      rig.render();
+      assert.deepEqual(rig.fingerprint(), before,
+        `${name}: presenting a power changed game state, the gameplay random stream, the save or the audio schedule`);
+      assert.equal(rig.run('PFX.surges.length'), 1, `${name}: the grant produced no pickup surge`);
+      /* It runs its course and clears; a standing power does not re-fire it. */
+      for (let i = 0; i < 90; i++) { rig.step(); rig.render(); }
+      assert.equal(rig.run('PFX.surges.length'), 0, `${name}: the surge never ended or fired again`);
+      rig.run('enterMenu()'); rig.render();
+      assert.equal(rig.run('PFX.surges.length+PFX.bits.length'), 0, `${name}: effects outlived the run`);
+      cases++;
+    }
+  }
+  return cases;
+}

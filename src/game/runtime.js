@@ -10856,6 +10856,325 @@ function drawCometFins(p,pal){
   }
 }
 
+/* ---------- POWER PRESENTATION ----------
+   Every orb has to be recognisable from what the arena is DOING, with the
+   sound off and without reading the card. Captured side by side, eight of the
+   ten powers produced the same frame: the same comet on the same rings under a
+   different sentence. This layer gives each one a pickup the eye cannot miss
+   and a standing signature that shows its actual rule.
+
+   IT IS AN OBSERVER. It reads the timers and counts the simulation already
+   keeps, notices when one rises, and draws. It writes nothing into G, draws
+   from its own random stream and makes no sound, so a run plays, scores,
+   saves and sounds exactly as it did; flightcheck's trajectories hold that.
+
+   AND IT STAYS INSIDE THE EFFECTS BASELINE. Nothing here is a flash: every
+   mark is an open contour or a moving line with a job — where the power was
+   taken, how far a field reaches, which arc a hop would clear. */
+const PFX={t:0,prev:null,surges:[],bits:[],seed:0x2545f491,emit:0};
+function pfxRand(){PFX.seed=(Math.imul(PFX.seed,1664525)+1013904223)>>>0;return PFX.seed/4294967296;}
+function pfxReset(){PFX.surges.length=0;PFX.bits.length=0;PFX.prev=null;PFX.emit=0;}
+function pfxSurge(col,kind){
+  if(PFX.surges.length>=4)PFX.surges.shift();
+  const p=posPlayer();
+  PFX.surges.push({x:p[0],y:p[1],a:G.angle,ring:effRing(),col:col,kind:kind||'power',t:0});
+  if(RM)return;
+  /* casing sparks leave along the orbit's tangent and its normal */
+  for(let i=0;i<22&&PFX.bits.length<150;i++){
+    const a=pfxRand()*TAU,sp=(90+pfxRand()*210)*u;
+    PFX.bits.push({x:p[0],y:p[1],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*AY,
+      life:0.4+pfxRand()*0.4,max:0.8,col:col,size:(1.8+pfxRand()*1.8)*u,drag:3.0});
+  }
+}
+/* A steady coloured halo, baked once per colour and scale. The comet is the
+   one object the eye never leaves, so the power it carries is worn there. */
+const pfxAuraBank={key:'',sprites:Object.create(null)};
+function pfxAura(col){
+  const key=u+':'+DPR;
+  if(pfxAuraBank.key!==key){pfxAuraBank.key=key;pfxAuraBank.sprites=Object.create(null);}
+  if(pfxAuraBank.sprites[col])return pfxAuraBank.sprites[col];
+  const half=52*u;
+  const sp=makeSprite(half,function(g){
+    const gr=g.createRadialGradient(0,0,0,0,0,half);
+    gr.addColorStop(0,col);gr.addColorStop(0.28,col);gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.globalAlpha=0.9;g.fillStyle=gr;g.beginPath();g.arc(0,0,half,0,TAU);g.fill();
+    /* hollow the middle so the comet's own silhouette stays the brightest thing */
+    g.globalCompositeOperation='destination-out';
+    const hole=g.createRadialGradient(0,0,0,0,0,half*0.42);
+    hole.addColorStop(0,'rgba(0,0,0,0.85)');hole.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=hole;g.beginPath();g.arc(0,0,half*0.42,0,TAU);g.fill();
+  });
+  pfxAuraBank.sprites[col]=sp;return sp;
+}
+function pfxTrailCount(){let n=0;for(const st of G.stars)if(st.trail)n++;return n;}
+function powerFxTick(){
+  if(G.state!=='playing'){if(PFX.prev||PFX.surges.length||PFX.bits.length)pfxReset();PFX.t=G.t;return;}
+  let dt=G.t-PFX.t;PFX.t=G.t;
+  /* a new run, a retry or a long stall: nothing carries across it */
+  if(dt<0||dt>0.5){pfxReset();dt=0;}
+  dt=Math.min(dt,0.05);
+  const cur={slow:G.slow||0,spot:G.spot||0,hyper:G.hyper||0,mirror:G.mirror||0,
+    scorch:G.scorch||0,slip:G.slip||0,shields:G.shields||0,novas:G.novas.length,
+    trail:pfxTrailCount(),bh:bhActive()};
+  const was=PFX.prev;PFX.prev=cur;
+  if(was&&!cur.bh&&!was.bh){
+    /* a timer that jumps UP was just granted; one that runs down was not */
+    if(cur.slow>was.slow+0.5)pfxSurge(COL.warp);
+    if(cur.spot>was.spot+0.5)pfxSurge('#dfe6ff');
+    if(cur.hyper>was.hyper+0.5)pfxSurge(COL.hyper);
+    if(cur.mirror>was.mirror+0.5)pfxSurge(COL.mirror);
+    if(cur.scorch>was.scorch+0.5)pfxSurge(COL.scorch);
+    if(cur.slip>was.slip+0.5)pfxSurge(COL.comet);
+    if(cur.novas>was.novas)pfxSurge('#e9fbff');
+    if(cur.trail>was.trail+3)pfxSurge(COL.ember);
+    if(cur.shields>was.shields)pfxSurge(COL.shield,'shield');
+    else if(cur.shields<was.shields)pfxSurge(COL.shield,'break');
+  }
+  for(let i=PFX.surges.length-1;i>=0;i--){
+    const s=PFX.surges[i];s.t+=dt;if(s.t>0.95)PFX.surges.splice(i,1);
+  }
+  /* SCORCH SHEDS EMBERS FROM THE WAKE THAT IS ACTUALLY BURNING. They rise
+     off lit sectors only, so the fire is exactly as long as the lane it made
+     safe and a player who stops travelling watches it go out. */
+  if(!RM&&!cur.bh&&G.burn&&cur.scorch>0){
+    PFX.emit+=dt*80;
+    const ring=effRing(),arc=G.burn[ring];
+    while(PFX.emit>=1){
+      PFX.emit-=1;
+      if(!arc||PFX.bits.length>=150)continue;
+      const q=(pfxRand()*arc.length)|0;
+      if(!(arc[q]>0))continue;
+      const a=(q+pfxRand())*TAU/arc.length,rr=radiusOf(ring),p=posAt(a,rr);
+      const nx=Math.cos(a),ny=Math.sin(a)*AY,out=(pfxRand()<0.5?-1:1)*(8+pfxRand()*22)*u;
+      PFX.bits.push({x:p[0],y:p[1],vx:nx*out,vy:ny*out-(18+pfxRand()*30)*u,
+        life:0.5+pfxRand()*0.6,max:1.1,col:pfxRand()<0.35?'#ffd27a':COL.scorch,
+        size:(1.6+pfxRand()*1.8)*u,drag:1.1});
+    }
+  }else PFX.emit=0;
+  for(let i=PFX.bits.length-1;i>=0;i--){
+    const b=PFX.bits[i];b.life-=dt;
+    if(b.life<=0){PFX.bits.splice(i,1);continue;}
+    const k=Math.max(0,1-b.drag*dt);
+    b.vx*=k;b.vy*=k;b.x+=b.vx*dt;b.y+=b.vy*dt;
+  }
+}
+function pfxRingArc(rr,a0,a1){
+  ctx.beginPath();
+  ctx.ellipse(ecx(rr),ecy(rr),Math.max(0.1,rr),Math.max(0.1,rr*AY),0,Math.min(a0,a1),Math.max(a0,a1));
+  ctx.stroke();
+}
+/* Standing signatures, drawn under the rails and every gameplay object. */
+function powerFxUnder(){
+  powerFxTick();
+  if(G.state!=='playing'||bhActive())return;
+  const p=posPlayer(),rr=curR(),vt=RM?0:G.vt;
+  ctx.save();ctx.lineCap='round';
+  if(G.slow>0){
+    /* SLOW-MO: time visibly thickens. The comet drags its own recent
+       positions behind it, and slow rings sink toward the centre. */
+    const f=Math.min(1,G.slow/0.6);
+    ctx.globalCompositeOperation='lighter';ctx.fillStyle=COL.warp;
+    for(let j=1;j<=5;j++){
+      const g=posAt(G.angle-G.dir*j*0.15,rr);
+      ctx.globalAlpha=f*(0.55-j*0.09);
+      ctx.beginPath();ctx.arc(g[0],g[1],Math.max(0.5,(8.5-j*1.1)*u),0,TAU);ctx.fill();
+    }
+    if(!RM){
+      ctx.strokeStyle=COL.warp;ctx.lineWidth=2*u;ctx.setLineDash([9*u,11*u]);
+      const outer=radiusOf(0);
+      for(let j=0;j<3;j++){
+        const ph=(vt*0.11+j/3)%1,r2=outer*(1.12-ph*0.95);
+        ctx.globalAlpha=f*Math.sin(Math.PI*ph)*0.42;
+        pfxRingArc(r2,0,TAU);
+      }
+      ctx.setLineDash([]);
+    }
+  }
+  if(G.spot>0){
+    /* MAGNET: the reach is drawn at its true radius, and the field lines
+       flow inward, so "nearby" is a visible distance rather than a word. */
+    const f=Math.min(1,G.spot/0.6),fr=MAGNET_RANGE*u;
+    ctx.globalCompositeOperation='lighter';
+    ctx.strokeStyle='#cdd6ff';ctx.lineWidth=1.8*u;
+    ctx.setLineDash([5*u,9*u]);ctx.lineDashOffset=-vt*26*u;
+    ctx.globalAlpha=f*0.5;
+    ctx.beginPath();ctx.arc(p[0],p[1],fr,0,TAU);ctx.stroke();
+    ctx.setLineDash([2.5*u,8*u]);ctx.lineDashOffset=vt*46*u;
+    ctx.strokeStyle=COL.warp;ctx.lineWidth=2*u;ctx.globalAlpha=f*0.5;
+    for(let k=0;k<6;k++){
+      const b=k*TAU/6+vt*0.45,ex=p[0]+Math.cos(b)*fr,ey=p[1]+Math.sin(b)*fr;
+      const mx=p[0]+Math.cos(b+0.75)*fr*0.55,my=p[1]+Math.sin(b+0.75)*fr*0.55;
+      ctx.beginPath();ctx.moveTo(ex,ey);ctx.quadraticCurveTo(mx,my,p[0],p[1]);ctx.stroke();
+    }
+    ctx.setLineDash([]);ctx.lineDashOffset=0;
+  }
+  if(G.mirror>0){
+    /* THE MIRROR: one line through the centre joins the two halves, so the
+       second comet reads as a reflection and not as a stranger. */
+    const f=Math.min(1,G.mirror/0.45),m=posAt(G.mirrorA,rr);
+    ctx.globalCompositeOperation='lighter';ctx.strokeStyle=COL.mirror;
+    ctx.lineWidth=1.7*u;ctx.globalAlpha=f*0.5;
+    ctx.setLineDash([3*u,9*u]);ctx.lineDashOffset=-vt*30*u;
+    ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(m[0],m[1]);ctx.stroke();
+    ctx.setLineDash([]);ctx.lineDashOffset=0;
+    const mx=(p[0]+m[0])/2,my=(p[1]+m[1])/2,d=7*u;
+    ctx.globalAlpha=f*0.8;ctx.lineWidth=1.7*u;
+    ctx.beginPath();ctx.moveTo(mx,my-d);ctx.lineTo(mx+d,my);ctx.lineTo(mx,my+d);ctx.lineTo(mx-d,my);ctx.closePath();ctx.stroke();
+  }
+  if(G.slip>0&&G.hopP>=1){
+    /* SLIPSTREAM: the arc a hop WOULD clear rides along on each neighbouring
+       ring, at the rule's own half-width, so the reward is visible before the
+       swipe that earns it. */
+    const f=Math.min(1,G.slip/0.6),er=effRing();
+    ctx.globalCompositeOperation='lighter';ctx.strokeStyle=COL.comet;
+    for(const d of [-1,1]){
+      const ri=er+d;if(ri<0||ri>=G.nRings)continue;
+      const r2=radiusOf(ri);
+      ctx.globalAlpha=f*0.26;ctx.lineWidth=8*u;pfxRingArc(r2,G.angle-0.48,G.angle+0.48);
+      ctx.globalAlpha=f*0.85;ctx.lineWidth=2*u;pfxRingArc(r2,G.angle-0.48,G.angle+0.48);
+      for(const e of [-0.48,0.48]){
+        const a=posAt(G.angle+e,r2-5*u),b=posAt(G.angle+e,r2+5*u);
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+      }
+      /* a chevron in the gap points at the lane it belongs to */
+      const mid=(rr+r2)/2,tip=posAt(G.angle,mid+(r2-rr)*0.16),
+        l=posAt(G.angle-0.05,mid-(r2-rr)*0.10),r3=posAt(G.angle+0.05,mid-(r2-rr)*0.10);
+      ctx.globalAlpha=f*0.8;
+      ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(tip[0],tip[1]);ctx.lineTo(r3[0],r3[1]);ctx.stroke();
+    }
+  }
+  if((G.hyperGlow||0)>0.01){
+    /* HYPERNOVA: the lane itself runs. Dashes stream along the ring in the
+       direction of travel and a bow wave stands ahead of the comet. */
+    const hg=Math.min(1,G.hyperGlow);
+    ctx.globalCompositeOperation='lighter';ctx.strokeStyle=COL.hyper;
+    ctx.lineWidth=3*u;ctx.globalAlpha=hg*0.5;
+    ctx.setLineDash([12*u,16*u]);ctx.lineDashOffset=-G.dir*vt*260*u;
+    pfxRingArc(rr,0,TAU);
+    ctx.setLineDash([]);ctx.lineDashOffset=0;
+    const head=G.angle+G.dir*Math.PI/2;
+    ctx.strokeStyle='#ffd9f4';
+    for(const [r2,al,w] of [[21,0.55,2.4],[29,0.28,1.6],[38,0.13,1.1]]){
+      ctx.globalAlpha=hg*al;ctx.lineWidth=w*u;
+      ctx.beginPath();ctx.arc(p[0],p[1],r2*u,head-0.85,head+0.85);ctx.stroke();
+    }
+  }
+  {
+    /* STAR TRAIL: the route flows toward its far end and the next star in
+       it wears a reticle, so "follow this" needs no caption. */
+    let next=null,n=0;
+    for(const st of G.stars)if(st.trail){n++;if(!next||st.trailI<next.trailI)next=st;}
+    if(next){
+      const q=starVisualPos(next),spin=vt*0.9;
+      ctx.globalCompositeOperation='lighter';ctx.strokeStyle=COL.ember;
+      ctx.lineWidth=1.6*u;ctx.globalAlpha=0.75;
+      for(let k=0;k<4;k++){
+        const a=spin+k*TAU/4;
+        ctx.beginPath();ctx.arc(q[0],q[1],15*u,a-0.34,a+0.34);ctx.stroke();
+      }
+      if(n>1){
+        const route=G.stars.filter(st=>st.trail).sort((a,b)=>a.trailI-b.trailI);
+        ctx.lineWidth=1.3*u;ctx.globalAlpha=0.34;
+        ctx.setLineDash([4*u,9*u]);ctx.lineDashOffset=-vt*34*u;
+        ctx.beginPath();
+        for(let i=0;i<route.length;i++){
+          const s2=starVisualPos(route[i]);
+          if(i===0)ctx.moveTo(s2[0],s2[1]);else ctx.lineTo(s2[0],s2[1]);
+        }
+        ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;
+      }
+    }
+  }
+  /* NOVA: the conversion front gains body. A soft band rides the exact
+     radius the thin contour marks, with an echo a little way inside it. */
+  ctx.globalCompositeOperation='lighter';
+  for(const nv of G.novas){
+    const lf=Math.max(0,Math.min(1,nv.life)),r2=Math.max(0.1,nv.r);
+    ctx.strokeStyle='#bfeaff';ctx.lineWidth=16*u;ctx.globalAlpha=lf*0.26;
+    ctx.beginPath();ctx.arc(nv.x,nv.y,r2,0,TAU);ctx.stroke();
+    if(r2>16*u){
+      ctx.lineWidth=1.8*u;ctx.globalAlpha=lf*0.55;ctx.setLineDash([6*u,10*u]);
+      ctx.beginPath();ctx.arc(nv.x,nv.y,r2-13*u,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    }
+  }
+  ctx.restore();
+}
+/* Pickup surges and shed sparks, drawn over the comet. */
+function powerFxOver(){
+  if(G.state!=='playing')return;
+  const p=posPlayer();
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation='lighter';
+  if(!bhActive()){
+    /* one halo, for the power that most changes what the comet is */
+    const worn=(G.hyperGlow||0)>0.01?[COL.hyper,Math.min(1,G.hyperGlow)]:
+      G.scorch>0?[COL.scorch,Math.min(1,G.scorch/0.6)]:
+      G.mirror>0?[COL.mirror,Math.min(1,G.mirror/0.45)]:
+      G.spot>0?[COL.warp,Math.min(1,G.spot/0.6)]:
+      G.slip>0?[COL.comet,Math.min(1,G.slip/0.6)]:
+      G.slow>0?[COL.warp,Math.min(1,G.slow/0.6)]:null;
+    if(worn){
+      blit(pfxAura(worn[0]),p[0],p[1],1,0,0.6*worn[1]);
+      if(G.mirror>0){const m=posAt(G.mirrorA,curR());blit(pfxAura(COL.mirror),m[0],m[1],0.8,0,0.5*Math.min(1,G.mirror/0.45));}
+    }
+  }
+  for(const s of PFX.surges){
+    const k=Math.min(1,s.t/0.95),e=1-Math.pow(1-k,3),fade=1-k;
+    ctx.strokeStyle=s.col;
+    if(s.kind==='break'){
+      /* a spent shield: its six plates fly apart from where it stood */
+      for(let i=0;i<6;i++){
+        const a=i*TAU/6+0.3,d=(19+e*30)*u,mx=p[0]+Math.cos(a)*d,my=p[1]+Math.sin(a)*d;
+        const t2=a+Math.PI/2+e*(i%2?1.4:-1.4),h=7*u*(1-k*0.4);
+        ctx.globalAlpha=fade*0.85;ctx.lineWidth=2*u;
+        ctx.beginPath();ctx.moveTo(mx-Math.cos(t2)*h,my-Math.sin(t2)*h);
+        ctx.lineTo(mx+Math.cos(t2)*h,my+Math.sin(t2)*h);ctx.stroke();
+      }
+      continue;
+    }
+    /* 1. the orb's light gathers INTO the comet before anything leaves it */
+    if(s.t<0.2&&!RM){
+      const g=s.t/0.2;
+      ctx.globalAlpha=0.9*g;ctx.lineWidth=(1.6+3*g)*u;
+      ctx.beginPath();ctx.arc(p[0],p[1],(46-32*g)*u,0,TAU);ctx.stroke();
+    }
+    /* 2. two runners race the ring from the pickup and meet on the far side */
+    const r2=radiusOf(Math.min(s.ring,Math.max(0,G.nRings-1)));
+    const reach=RM?0.5:e*Math.PI,tail=RM?0.5:Math.min(reach,0.9*(1-k)+0.1);
+    for(const d of [-1,1]){
+      const head=s.a+d*reach;
+      ctx.strokeStyle=s.col;ctx.globalAlpha=fade*0.32;ctx.lineWidth=13*u;pfxRingArc(r2,head-d*tail,head);
+      ctx.globalAlpha=fade*0.95;ctx.lineWidth=3.6*u;pfxRingArc(r2,head-d*tail,head);
+      ctx.strokeStyle='#ffffff';ctx.globalAlpha=fade*0.8;ctx.lineWidth=1.3*u;pfxRingArc(r2,head-d*tail*0.5,head);
+    }
+    ctx.strokeStyle=s.col;
+    /* 3. an open contour leaves the pickup point across the arena */
+    if(!RM){
+      const rad=Math.max(0.1,e*radiusOf(0)*0.95),turn=s.t*1.1;
+      ctx.lineWidth=(4.6-3.2*k)*u;ctx.globalAlpha=fade*fade*0.75;
+      for(let j=0;j<8;j++){
+        const a=turn+j*TAU/8;
+        ctx.beginPath();ctx.ellipse(s.x,s.y,rad,Math.max(0.1,rad*AY),0,a,a+TAU/8*0.6);ctx.stroke();
+      }
+    }
+    if(s.kind==='shield'){
+      /* the plates close around the comet and hold for a breath */
+      const g=Math.min(1,s.t/0.22),rad=(36-17*(1-Math.pow(1-g,3)))*u;
+      ctx.globalAlpha=(s.t<0.22?g:fade)*0.9;ctx.lineWidth=2.1*u;
+      ctx.beginPath();
+      for(let i=0;i<=6;i++){
+        const a=i*TAU/6+0.3,x=p[0]+Math.cos(a)*rad,y=p[1]+Math.sin(a)*rad;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+  }
+  for(const b of PFX.bits){
+    const lf=Math.max(0,Math.min(1,b.life/b.max));
+    ctx.globalAlpha=lf*0.9;ctx.strokeStyle=b.col;ctx.lineWidth=b.size*(0.4+0.6*lf);
+    ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*0.07,b.y-b.vy*0.07);ctx.stroke();
+  }
+  ctx.restore();
+}
 function draw(){
   /* ALWAYS start from a known-good canvas state. A thrown frame leaves the
      transform stack dirty (save without restore, translate still applied)
@@ -10906,6 +11225,7 @@ function draw(){
     ctx.restore();
   }
   drawPowerAtmosphere();
+  powerFxUnder();
   drawOrbitalRails();
   /* THE METER IS INVISIBLE NOW (owner: "get rid of the purple build-up
      timer — just have the beat drop incorporated into ideal moments for
@@ -11391,6 +11711,7 @@ function draw(){
       ctx.globalAlpha=1;
     }
   }
+  powerFxOver();
   /* Debris has a stable faceted body aligned to velocity. Overlapping pieces
      use normal compositing, so a collision cannot sum into a white disk. */
   ctx.globalCompositeOperation='source-over';

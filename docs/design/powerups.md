@@ -203,6 +203,45 @@ the shares renormalised proportionally. The shield-pity rule is unchanged:
 never more than three placements without one. That rule is evaluated before
 black-hole guarantees and rare rolls, so optional events cannot postpone it.
 
+### Every power is recognisable with the sound off
+
+Captured side by side in December 2026, eight of the ten powers produced the
+same frame: the same comet on the same rings under a different sentence. The
+presentation layer (`PFX`, `powerFxUnder` and `powerFxOver` in the runtime)
+gives each one a pickup the eye cannot miss and a standing signature that
+shows its actual rule.
+
+**The pickup** is the same three beats for every orb, in the orb's colour: its
+light gathers into the comet, two runners race the ring from the pickup point
+and meet on the far side, and an open contour crosses the arena while sparks
+leave the comet. A shield's plates close around the comet instead; a spent
+shield's six plates fly apart.
+
+**The standing signature** is the rule, drawn:
+
+| Power | What the arena does |
+|---|---|
+| Slow-mo | The comet drags five echoes of itself; dashed violet rings sink slowly toward the centre |
+| Magnet | A dashed circle marks the field's true 110-unit reach, with field lines flowing inward |
+| Hypernova | Dashes stream along the lane in the direction of travel; a bow wave stands ahead of the comet |
+| Mirror | A dashed line through the centre joins the comet to its reflection |
+| Scorch | Embers rise from the sectors of the wake that are actually burning |
+| Slipstream | The arc a hop would clear rides on each neighbouring ring at the rule's own 0.48-radian half-width |
+| Star Trail | The route flows toward its far end and the next star wears a reticle |
+| Nova | The conversion front gains a soft band and an inner echo at its exact radius |
+
+The comet wears one steady halo in the colour of the power that most changes
+it (hypernova, then scorch, mirror, magnet, slipstream, slow-mo).
+
+The layer is an observer. It notices a grant because a timer or count the
+simulation already keeps went up; it writes nothing into `G`, draws from its
+own random stream and makes no sound. `tools/lib/power-fx.mjs` holds that:
+every grant produces exactly one surge, ends, and leaves state, RNG, save and
+audio schedule untouched, in normal and reduced motion. Nothing in it is a
+flash — every mark is an open contour or a moving line with a job, per the
+[effects baseline](direction.md#default-effects-baseline). Reduced motion keeps
+the static marks and drops the travelling ones.
+
 ### THE BASS BOMB IS REMOVED
 
 Owner's call, after a full review of the seven
