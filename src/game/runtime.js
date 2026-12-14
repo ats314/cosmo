@@ -10871,9 +10871,11 @@ function drawCometFins(p,pal){
    AND IT STAYS INSIDE THE EFFECTS BASELINE. Nothing here is a flash: every
    mark is an open contour or a moving line with a job — where the power was
    taken, how far a field reaches, which arc a hop would clear. */
-const PFX={t:0,prev:null,surges:[],bits:[],seed:0x2545f491,emit:0};
+const PFX={t:0,prev:null,surges:[],bits:[],seed:0x2545f491,emit:0,
+  pings:[],turns:[],hop:null,hopTrail:null};
 function pfxRand(){PFX.seed=(Math.imul(PFX.seed,1664525)+1013904223)>>>0;return PFX.seed/4294967296;}
-function pfxReset(){PFX.surges.length=0;PFX.bits.length=0;PFX.prev=null;PFX.emit=0;}
+function pfxReset(){PFX.surges.length=0;PFX.bits.length=0;PFX.prev=null;PFX.emit=0;
+  PFX.pings.length=0;PFX.turns.length=0;PFX.hop=null;PFX.hopTrail=null;}
 function pfxSurge(col,kind){
   if(PFX.surges.length>=4)PFX.surges.shift();
   const p=posPlayer();
@@ -10908,14 +10910,15 @@ function pfxAura(col){
 }
 function pfxTrailCount(){let n=0;for(const st of G.stars)if(st.trail)n++;return n;}
 function powerFxTick(){
-  if(G.state!=='playing'){if(PFX.prev||PFX.surges.length||PFX.bits.length)pfxReset();PFX.t=G.t;return;}
+  if(G.state!=='playing'){if(PFX.prev||PFX.surges.length||PFX.bits.length||PFX.pings.length||PFX.turns.length||PFX.hop||PFX.hopTrail)pfxReset();PFX.t=G.t;return;}
   let dt=G.t-PFX.t;PFX.t=G.t;
   /* a new run, a retry or a long stall: nothing carries across it */
   if(dt<0||dt>0.5){pfxReset();dt=0;}
   dt=Math.min(dt,0.05);
   const cur={slow:G.slow||0,spot:G.spot||0,hyper:G.hyper||0,mirror:G.mirror||0,
     scorch:G.scorch||0,slip:G.slip||0,shields:G.shields||0,novas:G.novas.length,
-    trail:pfxTrailCount(),bh:bhActive()};
+    trail:pfxTrailCount(),bh:bhActive(),
+    embers:G.embers||0,combo:G.combo||0,rev:G.revFlip||0,hop:G.hopP};
   const was=PFX.prev;PFX.prev=cur;
   if(was&&!cur.bh&&!was.bh){
     /* a timer that jumps UP was just granted; one that runs down was not */
@@ -10930,9 +10933,17 @@ function powerFxTick(){
     if(cur.shields>was.shields)pfxSurge(COL.shield,'shield');
     else if(cur.shields<was.shields)pfxSurge(COL.shield,'break');
   }
+  if(was)pfxCoreTick(was,cur);
   for(let i=PFX.surges.length-1;i>=0;i--){
     const s=PFX.surges[i];s.t+=dt;if(s.t>0.95)PFX.surges.splice(i,1);
   }
+  for(let i=PFX.pings.length-1;i>=0;i--){
+    const g=PFX.pings[i];g.t+=dt;if(g.t>g.d)PFX.pings.splice(i,1);
+  }
+  for(let i=PFX.turns.length-1;i>=0;i--){
+    const g=PFX.turns[i];g.t+=dt;if(g.t>0.5)PFX.turns.splice(i,1);
+  }
+  if(PFX.hopTrail){PFX.hopTrail.t+=dt;if(PFX.hopTrail.t>0.38)PFX.hopTrail=null;}
   /* SCORCH SHEDS EMBERS FROM THE WAKE THAT IS ACTUALLY BURNING. They rise
      off lit sectors only, so the fire is exactly as long as the lane it made
      safe and a player who stops travelling watches it go out. */
@@ -10956,6 +10967,93 @@ function powerFxTick(){
     if(b.life<=0){PFX.bits.splice(i,1);continue;}
     const k=Math.max(0,1-b.drag*dt);
     b.vx*=k;b.vy*=k;b.x+=b.vx*dt;b.y+=b.vy*dt;
+  }
+}
+/* THE THREE VERBS ANSWER BACK. A star caught, a turn committed and a ring
+   changed are the whole game, performed several times a second, so each gets
+   a mark sized to how often it happens: small, local, and gone in a third of
+   a second. Read from the same counters as everything else here. */
+function pfxCoreTick(was,cur){
+  const p=posPlayer();
+  if(cur.embers>was.embers){
+    /* the catch closes into the comet, and the chain makes it bigger */
+    const c=Math.max(1,cur.combo);
+    if(PFX.pings.length>=5)PFX.pings.shift();
+    PFX.pings.push({t:0,d:0.26,r0:(26+c*3)*u,r1:9*u,col:c>=6?'#fff3c4':COL.ember,w:(1.4+c*0.3)*u});
+    if(!RM){
+      /* sparks fall away BEHIND the comet, so a chain draws a gold wake */
+      const tx=-Math.sin(G.angle)*G.dir,ty=Math.cos(G.angle)*AY*G.dir;
+      for(let i=0;i<3+c&&PFX.bits.length<150;i++){
+        const sp=(50+pfxRand()*110)*u,sx=(pfxRand()-0.5)*70*u,sy=(pfxRand()-0.5)*70*u;
+        PFX.bits.push({x:p[0],y:p[1],vx:-tx*sp+sx,vy:-ty*sp+sy,
+          life:0.3+pfxRand()*0.3,max:0.6,col:pfxRand()<0.3?'#fff3c4':COL.ember,
+          size:(1.3+pfxRand()*1.3)*u,drag:2.4});
+      }
+    }
+  }
+  if(cur.combo>was.combo&&cur.combo>=3){
+    /* a rung climbed: one ring opens outward, once per rung */
+    if(PFX.pings.length>=5)PFX.pings.shift();
+    PFX.pings.push({t:0,d:0.42,r0:14*u,r1:(30+cur.combo*5)*u,col:'#fff3c4',w:2.2*u});
+  }
+  if(cur.rev>was.rev){
+    /* only a turn that stuck: reverseFX is the one writer of revFlip */
+    if(PFX.turns.length>=3)PFX.turns.shift();
+    PFX.turns.push({t:0,a:G.angle,ring:effRing(),dir:G.dir});
+  }
+  if(was.hop>=1&&cur.hop<1)PFX.hop={a0:G.angle,from:G.hopFrom,ring:G.ringI};
+  else if(was.hop<1&&cur.hop>=1&&PFX.hop){
+    PFX.hopTrail={t:0,a0:PFX.hop.a0,a1:G.angle,from:PFX.hop.from,ring:PFX.hop.ring};
+    PFX.hop=null;
+  }
+}
+/* The path a ring change took: a ribbon from the lane left to the lane joined. */
+function pfxHopRibbon(a0,a1,from,to,upTo,alpha){
+  let d=a1-a0;d=Math.atan2(Math.sin(d),Math.cos(d));
+  const n=10;
+  for(const [w,al,col] of [[14,0.20,COL.comet],[3,0.85,'#e8fbff']]){
+    ctx.strokeStyle=col;ctx.lineWidth=w*u;ctx.globalAlpha=alpha*al;
+    ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const f=upTo*i/n,e=f*f*(3-2*f),q=posAt(a0+d*f,from+(to-from)*e);
+      if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);
+    }
+    ctx.stroke();
+  }
+}
+function pfxCoreDraw(p){
+  for(const g of PFX.pings){
+    const k=Math.min(1,g.t/g.d),e=1-(1-k)*(1-k);
+    ctx.strokeStyle=g.col;ctx.lineWidth=g.w;ctx.globalAlpha=(1-k)*0.85;
+    ctx.beginPath();ctx.arc(p[0],p[1],Math.max(0.1,g.r0+(g.r1-g.r0)*e),0,TAU);ctx.stroke();
+  }
+  for(const g of PFX.turns){
+    /* The turn splits where it happened: bars across the lane part along it,
+       and the pair on the new heading runs further. Drawn ACROSS the ring
+       because anything drawn along it disappears into the comet's own tail. */
+    const k=Math.min(1,g.t/0.5),e=RM?0.5:1-(1-k)*(1-k),r2=radiusOf(Math.min(g.ring,Math.max(0,G.nRings-1)));
+    for(const d of [-1,1])for(let j=0;j<3;j++){
+      const lead=d===g.dir?1.5:0.7,a=g.a+d*(0.05+e*lead*(0.10+j*0.07)),h=(13-j*3)*u;
+      const q0=posAt(a,r2-h),q1=posAt(a,r2+h);
+      ctx.strokeStyle=j?COL.comet:'#e8fbff';ctx.globalAlpha=(1-k*k)*(0.95-j*0.2);ctx.lineWidth=(3-j*0.6)*u;
+      ctx.beginPath();ctx.moveTo(q0[0],q0[1]);ctx.lineTo(q1[0],q1[1]);ctx.stroke();
+    }
+  }
+  if(PFX.hop&&G.hopP<1&&!RM)pfxHopRibbon(PFX.hop.a0,G.angle,PFX.hop.from,radiusOf(PFX.hop.ring),1,1);
+  if(PFX.hopTrail){
+    const h=PFX.hopTrail,k=Math.min(1,h.t/0.38),r2=radiusOf(Math.min(h.ring,Math.max(0,G.nRings-1)));
+    if(!RM)pfxHopRibbon(h.a0,h.a1,h.from,r2,1,1-k);
+    /* the lane joined acknowledges the landing: a bracket either side of it */
+    const span=0.12+0.26*(1-(1-k)*(1-k));
+    ctx.strokeStyle=COL.comet;ctx.lineWidth=2.2*u;
+    for(const off of [-9,9]){
+      ctx.globalAlpha=(1-k)*0.85;pfxRingArc(Math.max(0.1,r2+off*u),h.a1-span,h.a1+span);
+    }
+    ctx.strokeStyle='#e8fbff';ctx.globalAlpha=(1-k)*0.9;
+    for(const e2 of [-span,span]){
+      const q0=posAt(h.a1+e2,r2-9*u),q1=posAt(h.a1+e2,r2+9*u);
+      ctx.beginPath();ctx.moveTo(q0[0],q0[1]);ctx.lineTo(q1[0],q1[1]);ctx.stroke();
+    }
   }
 }
 function pfxRingArc(rr,a0,a1){
@@ -11117,6 +11215,7 @@ function powerFxOver(){
       if(G.mirror>0){const m=posAt(G.mirrorA,curR());blit(pfxAura(COL.mirror),m[0],m[1],0.8,0,0.5*Math.min(1,G.mirror/0.45));}
     }
   }
+  if(!bhActive())pfxCoreDraw(p);
   for(const s of PFX.surges){
     const k=Math.min(1,s.t/0.95),e=1-Math.pow(1-k,3),fade=1-k;
     ctx.strokeStyle=s.col;
@@ -12210,7 +12309,7 @@ function drawMessageCard(m){
   const side=W/H>1.25&&cx-R>170*u;
   const overhead=bhActive()&&!side;
   const width=side?Math.min(230*u,cx-R-42*u):overhead?Math.min(254*u,W-80*u):Math.min(254*u,radiusOf(G.nRings-1)*1.72);
-  const x=side?(cx-R)/2:cx, y=overhead?(safeTop+82*u+cy-R*AY)/2:cy;
+  let x=side?(cx-R)/2:cx, y=overhead?(safeTop+82*u+cy-R*AY)/2:cy;
   const pad=13*u,content=width-pad*2;
   let size=(m.count?44:width<150*u?17:20)*u;
   const label=String(m.title),heading=label===label.toUpperCase()?label.charAt(0)+label.slice(1).toLowerCase():label;
@@ -12220,6 +12319,24 @@ function drawMessageCard(m){
   const glyph=m.glyph&&width>150*u?25*u:0;
   const tagSize=Math.min(9*u,fitSz(m.tag,9*u,'600',content,1.1*u));
   const height=26*u+glyph+title.length*size*1.17+(detail.length?9*u+detail.length*14*u:0)+(m.foot?20*u:0)+(m.progress!==undefined?13*u:0)+15*u;
+  /* A POWER'S NAME DOES NOT GET THE CENTRE. The card used to sit over the
+     inner rings for three seconds after every pickup — over the stars the
+     player had just been handed a power to go and collect. The arena now
+     shows what the power does, so its name goes under the arena whenever the
+     gap above the shield row can hold it, and stays central only when not. */
+  if(m.tag==='POWER ACTIVE'&&!side&&!overhead){
+    const lines=hudLines(m.detail,10.5*u,'400',content),h2=(30+lines.length*13)*u;
+    const floor=cy+radiusOf(0)*AY+12*u,roof=H-safeBot-74*u;
+    if(roof-floor>=h2){
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';
+      frontPanel(x-width/2,floor,width,h2,m.color,true);
+      text(heading,x,floor+20*u,15*u,'800','#f1f4f8',0);
+      let ly=floor+34*u;
+      for(const line of lines){text(line,x,ly,10.5*u,'400','#b2c3d5',0);ly+=13*u;}
+      ctx.restore();
+      return;
+    }
+  }
   const top=y-height/2;
   ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';
   frontPanel(x-width/2,top,width,height,m.color,true);

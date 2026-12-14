@@ -122,7 +122,7 @@ if (record) {
   console.log(`FLIGHT BASELINE RECORDED: ${Object.keys(fixture.functions).length} functions, ${constantNames.length} tuning tables, ${frames} original frames`);
 } else {
   console.log(`AWAY AUDIO OK  ${verifyAwayAudio(source)} cases: title, level picker, lab picker and a live run stay silent while backgrounded and return on the player's touch`);
-  console.log(`POWER FX OK  ${verifyPowerFx(source)} grants in normal and reduced motion: each produces one pickup surge, ends, and leaves state, RNG, save and audio untouched`);
+  console.log(`POWER FX OK  ${verifyPowerFx(source)} cases: each power grant, turn, ring change and star catch leaves one mark, clears, and leaves state, RNG, save and audio untouched`);
   const voyage = verifyVoyageRendering(source);
   console.log(`VOYAGE OK  ${voyage.routeSamples} destination/viewport samples, ${voyage.exits} real upgrade exits with no live-play wormhole; copied route, held clocks, reduced motion, reset; max ${voyage.maxVertices}/12500 vertices`);
   const background = verifyVoyageBackground(source);

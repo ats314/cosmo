@@ -39,5 +39,37 @@ export function verifyPowerFx(source) {
       cases++;
     }
   }
+  /* The three verbs: each real action leaves exactly its own mark. */
+  for (const [name, act, mark] of [
+    ['a committed turn', 'reverse()', 'PFX.turns.length'],
+    ['a ring change', 'hop(1)', 'PFX.hop?1:0'],
+    ['a star caught', 'G.embers++;G.combo=2', 'PFX.pings.length'],
+  ]) {
+    /* The game's own drawing legitimately moves state on these actions, so
+       the claim is comparative: a twin with the layer switched off must end
+       up identical. */
+    const rig = flightSandbox(source, 311), bare = flightSandbox(source, 311);
+    bare.run('powerFxUnder=function(){};powerFxOver=function(){}');
+    for (const r of [rig, bare]) {
+      r.run('ensureAudio();startGame();G.nRings=3;G.ringI=1;G.hopFromI=1;G.hopP=1');
+      for (let i = 0; i < 20; i++) { r.step(); r.render(); }
+    }
+    assert.equal(rig.run(mark), 0, `${name}: marked before it happened`);
+    for (const r of [rig, bare]) { r.run(act); r.render(); }
+    assert.deepEqual(rig.fingerprint(), bare.fingerprint(), `${name}: its mark changed game state, RNG, save or audio`);
+    assert.equal(rig.run(mark), 1, `${name}: left no mark`);
+    for (let i = 0; i < 60; i++) { rig.step(); rig.render(); }
+    assert.equal(rig.run('PFX.turns.length+PFX.pings.length+(PFX.hop?1:0)+(PFX.hopTrail?1:0)'), 0, `${name}: its mark never cleared`);
+    cases++;
+  }
+  /* A swipe that began as a tap rolls its turn back; that must leave nothing. */
+  {
+    const rig = flightSandbox(source, 311);
+    rig.run('ensureAudio();startGame();G.nRings=3;G.ringI=1;G.hopFromI=1;G.hopP=1');
+    for (let i = 0; i < 20; i++) { rig.step(); rig.render(); }
+    rig.run('reverse(true)'); rig.render();
+    assert.equal(rig.run('PFX.turns.length'), 0, 'a speculative turn was marked before it committed');
+    cases++;
+  }
   return cases;
 }

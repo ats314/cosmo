@@ -233,6 +233,17 @@ shield's six plates fly apart.
 The comet wears one steady halo in the colour of the power that most changes
 it (hypernova, then scorch, mirror, magnet, slipstream, slow-mo).
 
+**The three verbs answer back** through the same layer. A star caught closes
+a gold ring into the comet, larger with the chain, and sheds sparks behind it;
+a rung climbed from x3 opens one ring outward. A committed turn parts bars
+across the lane, further on the new heading; a speculative turn that rolls
+back into a swipe leaves nothing. A ring change draws its path as a ribbon and
+brackets the landing on the lane joined.
+
+**A power's name no longer takes the centre.** Its card sat over the inner
+rings for three seconds after every pickup. It is now a compact strip under
+the arena, falling back to the centre only where that gap cannot hold it.
+
 The layer is an observer. It notices a grant because a timer or count the
 simulation already keeps went up; it writes nothing into `G`, draws from its
 own random stream and makes no sound. `tools/lib/power-fx.mjs` holds that:
