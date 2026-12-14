@@ -579,3 +579,11 @@ the player runs hot, doubled through the payoff. Overdrive floods the room
 warm gold; the drum break drops it dark and the crash snaps the light back.
 Large audio impact and large visual impact are the same event now. Reduced
 motion keeps every layer static, as always.
+
+### The constellation is named, not taught
+
+One line each time one is laid: "Constellation: catch all five linked stars".
+The action is the ordinary one (fly through a star) and the result is on the
+board: the link turns solid, and the finished figure pays and is kept above
+the arena. There is no lesson card and no pause, because a missed
+constellation costs nothing and so does not earn an interruption.

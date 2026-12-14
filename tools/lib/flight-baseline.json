@@ -126,9 +126,9 @@
     "burnIdx": "563cb1ca8fe793d80c4ac035eba799eeaf54103b24ef0a8980eeae899bf61825",
     "burning": "cb9059b52a2b3390b23fe383be6da8d61f0a7d20e3487e02468abdd11ea4f5f8",
     "layStarTrail": "724b0382a3e98c26500d5246437cc319442a95570b4a7b1d74613b6155463ad9",
-    "updateOrbMotion": "a12d675fc4853e8e4eaa0cec44ab608b64439ac05ad85efbe2007484a1c14e7e",
+    "updateOrbMotion": "67a4e95b4e853b30df256ce6e56535554c4410f721d3587a54f7ef82dfff2a92",
     "spawnPow": "58a5d32b1b55e4868113fd6dccc9d10ddee5eed5643602fffbe02d73984a45d7",
-    "startGame": "b9eea9992fb8e05e5d6c94af6a3fe455efd5c1831cd658f96bc6619445045674",
+    "startGame": "f5700b05d97b123c15707d606e9bc7c86664c5d421f5734bcdc99dd32ea4e7fd",
     "die": "e6153c5abd74ef788892fa9a68a7591c9745dd52af13bf2e7d156b992e9e61f6",
     "reverseFX": "4940c7e689a9ed60e670331817ba6ab13e84a6d515aedb9efae8d1057d5357d1",
     "reverse": "eae0d41f6cd024b15a8c103d1c6523721947703a3274d962cb057fa5b2e50ad6",
@@ -146,7 +146,7 @@
     "introPrompt": "a76a12fd02a0abe2575a4954758f5071c00619f984fc783a43f0f1de587d7c0e",
     "introFeedback": "dcd855365dbefd045e8caaeee0f058a7fe9e276a3428e0f3486b7da183d6f6a0",
     "introAction": "0497491a555d706a1203a76f2967c6d996129e89b1efb669d3f51144215457ed",
-    "finishIntro": "1b29c4a0f122c78102a0412bfa9965793941d7faa45ec999aa1336eb567a1648",
+    "finishIntro": "157355446a65e4e82424aa36667911daa870fa9823147e13f11ae6fe2b80ff1f",
     "introTick": "2c7aac1ea56d21d0ef610bc05a9afb94244f134d6d7c2ea7152e07e3432b005a",
     "enterRunStart": "d396264e294d8a2e6241029c80c943361c416b6b0651cedd92de857ae292b45c",
     "leaveMenu": "0db55e3bdd6256986026d6426b9c8b62e562162a6c64984c2215b0ae3c30398d",
@@ -182,7 +182,7 @@
     "duty": "865c1a6b4cc0ea3c11a28ff355da72e8098b581471863aeaa14ffed3fa6bab1e",
     "armed": "cef96b4708364e8daff5558be491cde7be797e3c358fe5a4782fc82053120e42",
     "updateSpikes": "e358b2a71f92c2d61e031183c81219f71189cbb27b90fef1da480462785b4119",
-    "update": "3676fb7a1f33fc5cfba7f4c7ca3cdba09979eaae2a73907a9cd9160b09869b56",
+    "update": "faf1c9fa9a466e270df9be2c2ebf5cfdf31da68ff5659a089af84fc655f1cd84",
     "artifactPoly": "5b722202926f35447d4ca9ade43129f57f6091021f3df2d223283ef3da4b07ef",
     "artifactStarPoints": "0946e447181c671136b17a87a321cbeb183cfd19a58aadc6ba703ef4427d1b7d",
     "artifactGlow": "9013398b3f8e087f223031c98478e9b098e56534549e6ba0b62a8233447c8551",
@@ -210,385 +210,385 @@
   "trajectories": {
     "311:normal": {
       "menu": {
-        "state": "6fcdfc5aad068f7c349a57cace2ca1814bd5753664b297c7ba37fc4a5ce87091",
+        "state": "2d362d34f70063f43be8a87b2f831e4757b56feb2d5bbdb8eeea207725653955",
         "rng": 375,
         "audio": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "audioCalls": 0,
         "store": "8aac5b8967401c237f4a695afff58d03adfa681c179b740f3a1fbb40852fe50a"
       },
       "level-1:moving": {
-        "state": "484c64f401d5bc66390040e3a42a820570b80cb857f65308616da91e87bc01d6",
+        "state": "ee8536c9f26d8e623593a525abcf17d97e9e389a3e68cdfd0a2146c4bb34b006",
         "rng": 207680,
         "audio": "463fcba0c81612fa259266fbaf46a5c893ea11c43f3fffbc9661d29ad55fdaae",
         "audioCalls": 595,
         "store": "e4f0926fa9507f0220de850fe1c34fe3ca4d7447a53fec578997a1c439dc14ad"
       },
       "level-1:held-tap": {
-        "state": "c7152eaf92e193a27da00ee1323654421898bf94f16cc4b6d237edb3958dc33b",
+        "state": "849e7f255414992271f3bf66de28eb0f53045efb774dc03ee236f3180d08647f",
         "rng": 207691,
         "audio": "4772d8e6b448fdb7e60012fd58f7c418081336b023fa038b4acebc99ecbba0bd",
         "audioCalls": 694,
         "store": "e4f0926fa9507f0220de850fe1c34fe3ca4d7447a53fec578997a1c439dc14ad"
       },
       "level-1:committed-tap": {
-        "state": "c919d89f1e51af1dc9390092c4e415bc3ed4a614e33ca316be3b8bac2f3d1124",
+        "state": "b810bd6de1d54136b216509f2f3a324be575d208b3fcd78af8fedb4f67d3dcca",
         "rng": 207785,
         "audio": "6b9a6054557a83a9379a747f6112bf25f21a42c37c022a8e6a7b48b011b8ba4b",
         "audioCalls": 1024,
         "store": "e4f0926fa9507f0220de850fe1c34fe3ca4d7447a53fec578997a1c439dc14ad"
       },
       "level-1:screen-swipe": {
-        "state": "56b7819b658ea6fc7eec95285993c1920d7201f225c41c7b828edc228786dbf0",
+        "state": "b7bfe64dc6130cfcb42ce0525294a206fa2de58bec1aed31abfc130ef6dcc327",
         "rng": 207822,
         "audio": "d084bea5987d6abe398006161fb30323ecae3e638272479cf17071c884c33893",
         "audioCalls": 1253,
         "store": "e4f0926fa9507f0220de850fe1c34fe3ca4d7447a53fec578997a1c439dc14ad"
       },
       "level-1:radial-swipe": {
-        "state": "94ad791f970af57bf45135c846b37a29a4c3f428eee6c0393bdf1f92edbe8bad",
+        "state": "3f7b7f73d1201d1e1923dc7c838a017f36e9122971f8993615a992c68b6b8185",
         "rng": 207852,
         "audio": "b35d30db97fe906eac473fa7a9ea49359c6f794157639d863ff93f553e70e848",
         "audioCalls": 1536,
         "store": "e4f0926fa9507f0220de850fe1c34fe3ca4d7447a53fec578997a1c439dc14ad"
       },
       "level-1:keyboard-repeat": {
-        "state": "53b3bf50f0fb563237c690151bde9b74a7052b1d160e1d537bc28a6e4431d004",
+        "state": "29dcc5c844f3e6cf13baaacdfd3031bf072399bbd253e69a4c379d414149697f",
         "rng": 207890,
         "audio": "9673888b9affe4d2206f7df5c7fd4288023afee1ef7f3d73c2f179d7b01e3794",
         "audioCalls": 1884,
         "store": "e4f0926fa9507f0220de850fe1c34fe3ca4d7447a53fec578997a1c439dc14ad"
       },
       "level-2:moving": {
-        "state": "0aa41fd5a96d59a48f8e98271070362fe8965fa969bcf93dced4cc6d95e1d2c2",
+        "state": "6d25856f4176e6cd62871374b42e94400cee7572926d24bdc9dded65974b1052",
         "rng": 207925,
         "audio": "35efa535d0bd697ffc46ffffed21f2f1cac69020ad8f48c8dfa5e5967df1e489",
         "audioCalls": 2249,
         "store": "e029b4f7f27aab1881351ee861de46f877d85ecf49d5eb300162cc9a410b3ad8"
       },
       "level-2:held-tap": {
-        "state": "c1b83b2f7b28aff268bb50d663d22d86eb6d630541a39883fe1b6a2bcebbad9a",
+        "state": "5ffa7110d4b0f82260a6fce833f40c686f447352a488ce64e9268d20751c4f06",
         "rng": 207936,
         "audio": "0a8a9590865667fe128ee93c5f587163c4b96db5aa87b706ddf0f6d0af26d7fb",
         "audioCalls": 2521,
         "store": "e029b4f7f27aab1881351ee861de46f877d85ecf49d5eb300162cc9a410b3ad8"
       },
       "level-2:committed-tap": {
-        "state": "d63e73e4f07a1e7017ce9aaad1e1604ac2058eaf23521d82a5415895beb0ceab",
+        "state": "5b74fcca0eafbde926e17f399cdc6f9fbbdcaf3187633011151cdd1e9c817375",
         "rng": 207974,
         "audio": "957fa44838f993a63e6c5944f15352259a6a3177c69f7e58a0aa5ececd1a9167",
         "audioCalls": 2801,
         "store": "e029b4f7f27aab1881351ee861de46f877d85ecf49d5eb300162cc9a410b3ad8"
       },
       "level-2:screen-swipe": {
-        "state": "43cf3f33f4a9779c29fc8b57ff59002ff90162d093c1d6fe30dbef542edebdbd",
+        "state": "19bbe8df64d6a69efa15e604f4a8dda112a170d5e8ce206b2ca4cd75486e5603",
         "rng": 207999,
         "audio": "8c60339c5cd8de3cba1635c5a16707b01943fa2cf30f9ac90986c0400e55f9ab",
         "audioCalls": 3083,
         "store": "b8a06d53f5258aeb6bfa460e6d3e368a736b4ba7d12b20108f8790e4257f62c5"
       },
       "level-2:radial-swipe": {
-        "state": "f282091b476156976e84e90c59c513b160566c7e76cb2b2ca103dee23554d332",
+        "state": "d816b70eec5910ff9b2e59d7f1b2ca2633265c7242d8d9d188327c2145f32f02",
         "rng": 208013,
         "audio": "03b037b275d3b961fb5911e88480d85cb25674945a95207589a2bd49a1aaca0b",
         "audioCalls": 3485,
         "store": "b8a06d53f5258aeb6bfa460e6d3e368a736b4ba7d12b20108f8790e4257f62c5"
       },
       "level-2:keyboard-repeat": {
-        "state": "b5aed16c08316c74582beb9c04d196ad22c31862ac4e0b700b719dd41cf4cc67",
+        "state": "8a41cc5433f41b136231dd8d6312da0515fb6edda0208ff99ed3805fc17af83a",
         "rng": 208062,
         "audio": "b27ec91ad7a5471eab3bc317f9f31fcce9f83796b12e374cf2c990e0c2e0c10c",
         "audioCalls": 3862,
         "store": "b8a06d53f5258aeb6bfa460e6d3e368a736b4ba7d12b20108f8790e4257f62c5"
       },
       "level-3:moving": {
-        "state": "eb9db097f843aa0909eebd30372ddb137e813944497811719836f4f6a0c41de9",
+        "state": "6da7b8de4cadbbbb2add7898708aa02518277c4219739de2bfd61883115c4953",
         "rng": 208097,
         "audio": "4faaac9f686e6c3f1eb7af3cb28228d36c54ee33403a6b33928f7bc94ff09d30",
         "audioCalls": 4469,
         "store": "9c1fa188f42719072a543b1882bcad8877ac494f73637e748d9712d6a67c9da2"
       },
       "level-3:held-tap": {
-        "state": "cad58b32abebe9ed3aba1be3b6338f905e0dd90c179fa8e0d5d9a1f104e60c31",
+        "state": "82f6a2b7cc77970754c1ac9877a9e977128d138ec38d2711a97b415e14c360e1",
         "rng": 208108,
         "audio": "1cb52fd1c66d81f4ba05368e527a395d765329ac09a37707b46976865e5e0762",
         "audioCalls": 4568,
         "store": "9c1fa188f42719072a543b1882bcad8877ac494f73637e748d9712d6a67c9da2"
       },
       "level-3:committed-tap": {
-        "state": "6816be6c662476aabeee6695dfbdc3062fc7feab7d581bd9a7290b5241ba082f",
+        "state": "1c63fd13e56289ba0e1f3baf219d4c1c55d3be6688c3f3ba5b89479d4b610fc6",
         "rng": 208153,
         "audio": "373dda6d2308d3661e8c584c56a78c65c6b3aa6916f010535556a3cc8e2a6d56",
         "audioCalls": 4946,
         "store": "9c1fa188f42719072a543b1882bcad8877ac494f73637e748d9712d6a67c9da2"
       },
       "level-3:screen-swipe": {
-        "state": "2c451e7b0391a6b48530854918e79087d41cd58c45305811a613372614394b6a",
+        "state": "45f509db73623d55ba7f25591b2b9e81aa907f60d6acfad8edaa8137100c2d2d",
         "rng": 208171,
         "audio": "2e3a72409f4c72de70f5a5951ef547deb16dc88f08735deb350aceed01b68d23",
         "audioCalls": 5370,
         "store": "9c1fa188f42719072a543b1882bcad8877ac494f73637e748d9712d6a67c9da2"
       },
       "level-3:radial-swipe": {
-        "state": "bd94b11df6ebe885c0cc80c2837445a3438e3a87c7b2cef368a56f9d9990b9b0",
+        "state": "656b3b1730d4014de273555bfcdf51e6ed8c2f6d639ffe278fc2687360036f80",
         "rng": 208191,
         "audio": "445fe3b807b235399cc6df2f7a2192fe51f27185ad5abef16f04573ef1480a97",
         "audioCalls": 5710,
         "store": "9c1fa188f42719072a543b1882bcad8877ac494f73637e748d9712d6a67c9da2"
       },
       "level-3:keyboard-repeat": {
-        "state": "b1e620e0dfb756ff5e730a394deb8133a0570d3da86a6e0ff4b0f738c8b44167",
+        "state": "a7bf33f7a75985f0a1408bba9bafe328e4b6023dbb8b82a83ed96aad4d9aff19",
         "rng": 208229,
         "audio": "e6d10b4ab9240d88e9a7652b61a92171b3219ecb917b74af8b1cda4367e4ba5e",
         "audioCalls": 6002,
         "store": "9c1fa188f42719072a543b1882bcad8877ac494f73637e748d9712d6a67c9da2"
       },
       "level-4:moving": {
-        "state": "db2bc2ed39208f603f3cf76bce58d5d6fa1f7b7d5e7f85a9da0d3aa6be26120d",
+        "state": "414d11c0fd6f31d9a0a4991607800192a498d8fbc6933f8a02249bd1623da862",
         "rng": 208271,
         "audio": "4c1ad6e6f5df54f3579fc8dec52d52a85dc2af10d3e52bdc9a5ffbc249f2c694",
         "audioCalls": 6559,
         "store": "9c8fa0d80bb3511cd16a4a679061a0e81cceabc39ef53e4142537f76f7353f1f"
       },
       "level-4:held-tap": {
-        "state": "13f82df3b4bf0071a6233b6501158a7cb484fb39f2a066484796d7c0ba81f116",
+        "state": "a4a442fbdac43f7e5deb5471ea3e63290482323a25544b221523f2acc1a99daa",
         "rng": 208282,
         "audio": "bc9804e3dd6ad8a510934d51702c82317eb4e98700182c9de83dce9d83c4fbf3",
         "audioCalls": 6658,
         "store": "9c8fa0d80bb3511cd16a4a679061a0e81cceabc39ef53e4142537f76f7353f1f"
       },
       "level-4:committed-tap": {
-        "state": "c02ceca097011b385560e8b4f1b6150eeda89ebcf32147e2fe125aaf0f8c43c6",
+        "state": "72420c1b0488e2e84aef4383db569a5cb272783925c232051106275946b73ba6",
         "rng": 208324,
         "audio": "200f7459dffa34b3953ea9bcd6f5fd8965a4d9427b38187573e46cdb72e194ed",
         "audioCalls": 7033,
         "store": "9c8fa0d80bb3511cd16a4a679061a0e81cceabc39ef53e4142537f76f7353f1f"
       },
       "level-4:screen-swipe": {
-        "state": "8c1711cb7ab0065d57b7ca58ce52b26e4c497fa26818223c7be95ad610b6e3de",
+        "state": "82c6653ef6d5f45bfd0af2698eb5a0358101f4cb607fa66c695b6cea46834e17",
         "rng": 208398,
         "audio": "9aede6dc49bf31f70744b5f29ef08925faf4d3f90f5858afd53016b20f2f104c",
         "audioCalls": 7504,
         "store": "9c8fa0d80bb3511cd16a4a679061a0e81cceabc39ef53e4142537f76f7353f1f"
       },
       "level-4:radial-swipe": {
-        "state": "45f8181fdcc4767837879b304158d33783327c86038b629fe267d93caf5f0726",
+        "state": "9859d1f9c8dec0b4e38ddb09336401fe58488d16471545881207cda4f1f4719d",
         "rng": 208412,
         "audio": "d31ce0fe5d5c17873bf16fb9df9c223e59d8bbe66163446996c4ffbaeeed3d06",
         "audioCalls": 8036,
         "store": "9c8fa0d80bb3511cd16a4a679061a0e81cceabc39ef53e4142537f76f7353f1f"
       },
       "level-4:keyboard-repeat": {
-        "state": "e649a4f9090981b05d2a57d54bd648271536f678dcdcb31588f30185debabdf4",
+        "state": "ab9e2f32d37c57a37f41c3fd7276a0a72d194423db7cc6c171cd8c29bb61d22f",
         "rng": 208454,
         "audio": "25cd9f74de82a481706f2dfc4a446e99b4ce63075de826600e6b5d7de9f31f06",
         "audioCalls": 8427,
         "store": "9c8fa0d80bb3511cd16a4a679061a0e81cceabc39ef53e4142537f76f7353f1f"
       },
       "level-5:moving": {
-        "state": "f73378bbe9fb7983c857a2e48ccf92796f85d18066b809400acf100e216d7253",
+        "state": "96eb89f99541467a354ce6fd635129ee715e9932b03a3aff4f1ffb3f232cd824",
         "rng": 208489,
         "audio": "eca0be83702df0146bbfe5bed5635ac2eafe668b250930f560a1702060972edf",
         "audioCalls": 8814,
         "store": "955652bae9c9f843f69c7afb77fa11eeb5ffa54c2da4c227725408644aa8b38a"
       },
       "level-5:held-tap": {
-        "state": "f9b5eb0106dea1d3e291655da3f89f3f5d5067097583cb4f1e517733d97bd747",
+        "state": "b04fbf56642adaa38a90528798cabf5f822792cb9d3cf1d9f9e47a28f0917283",
         "rng": 208507,
         "audio": "0f16f355c2687838e80475709aae2ee79d6c39ad621e9066da41cc389137c651",
         "audioCalls": 8940,
         "store": "955652bae9c9f843f69c7afb77fa11eeb5ffa54c2da4c227725408644aa8b38a"
       },
       "level-5:committed-tap": {
-        "state": "e5a0a5794e978ae0da1821c7f0cbe02ea0f517b2d914cba6f926f9d63e126452",
+        "state": "34e51ab6d05a2365eb8786bd4c741b0dbb78eaf8d1694ba9fd8fe5d986888bb5",
         "rng": 208549,
         "audio": "b77ace9d584df933a43a2c985122773d8b6afb0acbb9b4de5b77019da60ff908",
         "audioCalls": 9204,
         "store": "955652bae9c9f843f69c7afb77fa11eeb5ffa54c2da4c227725408644aa8b38a"
       },
       "level-5:screen-swipe": {
-        "state": "9f292344d9e581d95769e77f45f39b8c9cfd6de0d860c42116e3022908504212",
+        "state": "748d99bfd2b829c7780e341d9fe1367e3bd6ab9392ac940273996736f87a327c",
         "rng": 208623,
         "audio": "18a6283b58d0212805cceb6f2689e91fc53c9852468e30557f4fd7c749ae286a",
         "audioCalls": 9601,
         "store": "955652bae9c9f843f69c7afb77fa11eeb5ffa54c2da4c227725408644aa8b38a"
       },
       "level-5:radial-swipe": {
-        "state": "d294094db83469667af6be6a83b5d113c9552ac1e221155afceb343b1df8d959",
+        "state": "98f6343954805afad26bc051b53912e7afc5b652492102b053f2abaa13d8fe0c",
         "rng": 208630,
         "audio": "60ec9d6a47a7b832ef8a4045420580ccd68be9e16adfd81fdb0e469c7b6a4b1a",
         "audioCalls": 9953,
         "store": "955652bae9c9f843f69c7afb77fa11eeb5ffa54c2da4c227725408644aa8b38a"
       },
       "level-5:keyboard-repeat": {
-        "state": "adf4557af5f14cabd5f7baa9fde6d1f9ac239057e488e6d5bddb33096cefa10e",
+        "state": "37347004ecc34bcfe32f2cc9c2f773b8feccc3a24b70740eaeab2cb3947ce22e",
         "rng": 208679,
         "audio": "b350a2591e09737c6bfe3c829f5b2476d07c7a4397bce9653696cca8bf2d55c2",
         "audioCalls": 10200,
         "store": "955652bae9c9f843f69c7afb77fa11eeb5ffa54c2da4c227725408644aa8b38a"
       },
       "level-6:moving": {
-        "state": "7e5754b86df9260ea62a4f6f11906d0fd5d12f7836a7a14d461c90b9db7abc7f",
+        "state": "2059518866959350072ef3103c9971e1625eeb5197099aaff6c60eb3e5fcb202",
         "rng": 208714,
         "audio": "c4b3d8e90ea9678c35395041c634e3f81c58eca15930141daec7cc3b85d39a73",
         "audioCalls": 10878,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "level-6:held-tap": {
-        "state": "12dea250cb173f702df117c0d56dcb997fa1609cfc3e7d7cc33b07596a2afc3a",
+        "state": "fb902463ff502c9477895b6dcddfbed85ce6d2b0750c3b83cffb17df6d645ff9",
         "rng": 208725,
         "audio": "4b620959877c27d58d94b01e7ea3f59c741c0270809d05920a0906797993bd95",
         "audioCalls": 11065,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "level-6:committed-tap": {
-        "state": "00768654f6352f255571d66bd451fa0a90374975bad85cdec268d485c2e18629",
+        "state": "4031f741c04d9cd4af482e0ebd1b7ebd4fe2765c00e3650f5a70fb02ed4f91c1",
         "rng": 208767,
         "audio": "daea348e1420190d4992d578bbf8721ab81747f015ef8c906ab3cda9d395f3bc",
         "audioCalls": 11328,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "level-6:screen-swipe": {
-        "state": "01170cfeae3520594320e4826c796d3d9a8fabfd4dda64d0cee1fbbff45cea65",
+        "state": "e1f1bb554b3a8299b66bda8d6054cce20c7259dce0db99ce080732c2acb075c9",
         "rng": 208785,
         "audio": "9519c71208e8284767d2ae3348603dd828b656aa8b4b94bc5b6e1a824956686e",
         "audioCalls": 11610,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "level-6:radial-swipe": {
-        "state": "a160ca898f2528fdb40143f1de1563bb93e636c2c315aa9459382c1a0ae3336e",
+        "state": "e2e43cae8a9bfcbf4389175d7095dbe6f35cc9059229e4d7e81bda8e3d8bf2dc",
         "rng": 208799,
         "audio": "80b6c0c4e749905a71b3891a086dc3178d1b5d30eacea3d91a8b9df50c0b27e0",
         "audioCalls": 11940,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "level-6:keyboard-repeat": {
-        "state": "2e2402a6ef1fe838e4cae66e8062a936d8b0f044109b226fd71e9d06e6e02590",
+        "state": "12021b314ab944f355cf994a78193a04092a779690d3fb9b663147b62ebb49ed",
         "rng": 208850,
         "audio": "5d1018ea2d8de9b3929b73f062572e6cc4158652b980804c49d8558c4989a548",
         "audioCalls": 12225,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "pause-frozen": {
-        "state": "ad19a7373a4a45fa6143559c3b46dac1c9f651096d89ae4e4c2b69ec9b72e61c",
+        "state": "e62f3b9e8ad2b27bd6b2766f4918fba5a6c6139f24a53819417a13a8abdc64ab",
         "rng": 208850,
         "audio": "0cddaed6db65a39fa351ceb331fa2bcc09c6c8d4f0f78f22f465bafcc4a019dd",
         "audioCalls": 12231,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "resume-count-in": {
-        "state": "ce253d44dc302612da6a6fc243d87dbb67399fefb0e373a708bc32437cc216d5",
+        "state": "54ce2fef53545df52562c20fc1d7fe7bc7e66a1163551205bef51903524568a7",
         "rng": 208850,
         "audio": "0cddaed6db65a39fa351ceb331fa2bcc09c6c8d4f0f78f22f465bafcc4a019dd",
         "audioCalls": 12231,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "resume-live": {
-        "state": "a4c01c4c4779ac3784f58b978bc34b96e9551c808330cc9b941dafd72447570f",
+        "state": "a1a1f28c70960b065d3fe84bf7cc6cc8ea4ae49b949e45e833d2681cfea0fb53",
         "rng": 208850,
         "audio": "8d5f8cbfd8caaecfec03f933e0adc97427bb2adacb1b840df3e3e5dab7b690ac",
         "audioCalls": 12306,
         "store": "6921ed7f15d93b98c1f4c763d3bd651cf06c4efd94cf930c53ccac5ce6a5dc0a"
       },
       "power-shield": {
-        "state": "bf6fc67873ff31d112633630b0e46f4b15657854be45b5dd628295023fdbabae",
+        "state": "08db542c2aa6fb1f43ccd79f268dd5c195e5e9a73aec4e41b3bc2d4cc0e99525",
         "rng": 208920,
         "audio": "e0df017d42fffef76a25920260f4392213c2ff73adef1f8fca00c699e0dbcea1",
         "audioCalls": 12473,
         "store": "1560e61fc1084e5dfac5ed9a24bb2481d38daaf0316c59a3ef494cd6f4e8e0a1"
       },
       "power-warp": {
-        "state": "cb3ccee7849a4950e6f0f0da1398fccbfb0af2da78728aa500b0b2277ddc0960",
+        "state": "137a1b2dbc6858c11d7529109e4b0a23f75ad4324194b98c34670275fd6e0ea1",
         "rng": 208990,
         "audio": "180a337fa0ff4edcbd7fb0b653e987e47ba0ef457089ca0228f0afa3cfeb04c4",
         "audioCalls": 12620,
         "store": "1560e61fc1084e5dfac5ed9a24bb2481d38daaf0316c59a3ef494cd6f4e8e0a1"
       },
       "power-nova": {
-        "state": "caae10ea1f20d868ab4b94d88206bba7941adda00380ce56251bb060f4485e29",
+        "state": "b446715a533aa1cec5ca83f8a7f024cc9f92ad3e7394e016e42f203d25cc1a7d",
         "rng": 209198,
         "audio": "ff223be9196185b269448e205a023f4400123ae14ec93685a14eddc57ba63194",
         "audioCalls": 12953,
         "store": "1560e61fc1084e5dfac5ed9a24bb2481d38daaf0316c59a3ef494cd6f4e8e0a1"
       },
       "power-spot": {
-        "state": "ca6370c2a7346de15878ff66f1c740eab702aa69cb8a4963f435698ed1ec270e",
+        "state": "cde40457a057e091271d22a5e5ae141e290f7c083215ccf2e51a43f40ff7310e",
         "rng": 209296,
         "audio": "dc85549313439c1b554418ab4d289d70e87b09074f7d806ce83b212def4e60d2",
         "audioCalls": 13260,
         "store": "d8c7335e1b6ddb46944070f2f9daff5c906a4b894a256525b3c572e59e920938"
       },
       "power-hyper": {
-        "state": "dd37674c24097d104cf46377f7560d4a912fdcfb6d598a8ac04fe59eee1ad143",
+        "state": "8e5bda7d523a487f5b48db337dfff07ae608294623031040d98a564eb72f242e",
         "rng": 209484,
         "audio": "1a76f1dea3c94c8503390d9fbd94eceb35d31d89be9ea00c723b3bf334173f19",
         "audioCalls": 13508,
         "store": "e2881d5f65480b1faddddfea753b3fda14014ee3503ab16f6693557c5c8fdbd2"
       },
       "power-mirror": {
-        "state": "436918f9860d8aba991ee9adfc6b6214e7f7fc7754b5981bf3ed95ccbbcc0db1",
+        "state": "b74e13c89af2d7bd6d97e8a4cc2fc91db567a93532badd7301349c13a700c91e",
         "rng": 209592,
         "audio": "3b9886e8af2074b363356d397c5d5006c0b04fc0edcb3d263c39fd7cf3c52bb8",
         "audioCalls": 13981,
         "store": "b867dfc8e8668942523ac467f2946cb37cd8f97c8c2d39da859951a2badebfe5"
       },
       "power-scorch": {
-        "state": "15879e8c4ee8fa1d2ff3f44c737b7f41c73d27b71e2ea38e3b623c212b78adb5",
+        "state": "c629c9221594af2cddd91b7f49b175f6ff40cc18fd5e6ef7b9537d4591c3b7b5",
         "rng": 209720,
         "audio": "3cb5200ddfb1423e48168459239276284aaa60bd38012a4f0c46af64d52ad9b8",
         "audioCalls": 14324,
         "store": "d975766851578a6f8e5e7cf8645c7ab470d8bf0ffb0f1f2d15f81ea044fdec77"
       },
       "power-slip": {
-        "state": "35e47a2ca2715d8845e6f450c4bbab6ba74d2b4b65fbc349059f60df3bbcb23e",
+        "state": "72264f8c8e4db67b16c9eb0b75466e79e007e850f7006cf4aee27b539b4c82f0",
         "rng": 209820,
         "audio": "50ade9f4952a24b9677b87ec7ebac16428a6e088c5b9d24fae398cd73c444a01",
         "audioCalls": 14817,
         "store": "bc58bf8b40c8ed67cbebbb4d2320cd455c6a58262f8d2131a380565fdf56e933"
       },
       "power-trail": {
-        "state": "21f9578c854edd228f86a800604614281113309f64fdaba6058fa387f29dafa2",
+        "state": "c895741858d819b0e1fd6c9cc12db0e1f1201fbfbb125e91ddaf5cded748747f",
         "rng": 209929,
         "audio": "6cea9a7bd0874184b9b70fc11971a01b7acddb27f08b98edc81e5381066785d9",
         "audioCalls": 15082,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "starfall-active": {
-        "state": "c8f66c6e89772d4e47f16742be1813df283883016a22a352b7e456ed0d89558d",
+        "state": "ed4f7a2f6c3c8c2c24e77ff472411165a51dc235b7a32f93f155a8dc72867bf6",
         "rng": 211205,
         "audio": "c38bc73682aa95acb1fc23c949e6ac22d0caa5ac0d7ee38b7728956bd8aa3129",
         "audioCalls": 18408,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "black-hole-opening": {
-        "state": "23fba2450eceeee5ddf59ea6d06640ea961b2fce98604238c25e78b1f4961a7c",
+        "state": "2bfad417bcabeab1248a225ba1995834b979fa54a398e63fc8bb9e0206cff39b",
         "rng": 211303,
         "audio": "158856a81a644f9099ba12ed8acaa7116c0f5cd064ec3cde0fb75ed69a635575",
         "audioCalls": 19519,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "black-hole-inner-charge": {
-        "state": "9bff4565c9bba3b50e385ce61063582efee6857a5e3f5e57e8edbeafe114193f",
+        "state": "8cf78f0afc136cc64308d3ec783df71e39d8e25431f945a852bb3d521a1db946",
         "rng": 211746,
         "audio": "558b814056e88b6c299bdd47447c11f8167b9e15c6e3840e5d3d6dfc1b0dab1b",
         "audioCalls": 24392,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "black-hole-escape-and-reward-resume": {
-        "state": "944fbfebec31c1dbfbc08d0e58637017ca32cabcc5071cf87ad0e3542cf513ac",
+        "state": "1617b57d5d0568560d10da8ddad796af45cd55522784e4766cd7e70f3223e926",
         "rng": 212036,
         "audio": "e2eff7268e844085f7bfa7851e1c1af28ba04324c945e5ad730da4e6ff99ecd4",
         "audioCalls": 26223,
         "store": "ff00aa1954db2f20f2682268a8ee298a90a272c6916d7ec4d5f6e36a6c4f00a0"
       },
       "death": {
-        "state": "08cffaf79acb5f8217f814e23d517eed70d62661040ae2dc86b36cae77618716",
+        "state": "9ba53b1980791cd9d59c98dabe82f70c362adc78d3850117f2c84095f43cb8e3",
         "rng": 212206,
         "audio": "dcb2a4b70c046d1aa3115e986f513a6e414a985a4d39a01e9af45b60b5a7f9a9",
         "audioCalls": 26791,
         "store": "6c4e5dd9fc1fe93d1fd4c7bbd577e9ab0e87e020a529194b1cde2a2089c8861e"
       },
       "retry": {
-        "state": "d24313609030589ac1a92c57f15cf7681b226ae6e40c08ecf6b20c78c48f6194",
+        "state": "17297860297e5c6ba15cf0835324361a8fb69bccf89132da2ce467f8a1131626",
         "rng": 212206,
         "audio": "a5d7db3ac44725f0e796194042fc3005423a69fe94a71105b191d2b5af1e1c30",
         "audioCalls": 27121,
@@ -597,385 +597,385 @@
     },
     "1907:reduced": {
       "menu": {
-        "state": "6fcdfc5aad068f7c349a57cace2ca1814bd5753664b297c7ba37fc4a5ce87091",
+        "state": "2d362d34f70063f43be8a87b2f831e4757b56feb2d5bbdb8eeea207725653955",
         "rng": 375,
         "audio": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "audioCalls": 0,
         "store": "e4e96413408a163372b4f48f21d8d815de85be2ac98ace27aa9ee5674156f11c"
       },
       "level-1:moving": {
-        "state": "83f72c8fe58faa76e500f47744537c2fcace54260f18cd46f42a37471c0aa8e0",
+        "state": "ab6a9f07733eea01d09b44141b2ff35e3e3a06dce3b2889dcb08a8d5087bbee5",
         "rng": 207645,
         "audio": "463fcba0c81612fa259266fbaf46a5c893ea11c43f3fffbc9661d29ad55fdaae",
         "audioCalls": 595,
         "store": "5fd67bbc90753c7a4c72eacc670be384ab33bf649419722140b6e58bcbad09c0"
       },
       "level-1:held-tap": {
-        "state": "3d6d7572fa2e2b4493bd649099c2c9054c22e38425879e84d103fb2706dd0d1d",
+        "state": "532f767a7db7aa34a01bfa67e3f44f35b372e6b52bd6c03933aeda7a0c270873",
         "rng": 207649,
         "audio": "4772d8e6b448fdb7e60012fd58f7c418081336b023fa038b4acebc99ecbba0bd",
         "audioCalls": 694,
         "store": "5fd67bbc90753c7a4c72eacc670be384ab33bf649419722140b6e58bcbad09c0"
       },
       "level-1:committed-tap": {
-        "state": "49e50ed600bae574816861dd3712a38498480b3ae198cafebc1b8190e383e57f",
+        "state": "4558a02933d1818e20ea1906cea77d9a30d7fd2ab19fe8ff37389f5460ba462a",
         "rng": 207673,
         "audio": "54f2849eeb163cfe61b04163591043569a90d04d6546406a45b225f3c06006a5",
         "audioCalls": 938,
         "store": "5fd67bbc90753c7a4c72eacc670be384ab33bf649419722140b6e58bcbad09c0"
       },
       "level-1:screen-swipe": {
-        "state": "8c40c72cafa2d9247c3e50358e688e10d6142d3aa01493e3775b3bc1dcfb53bc",
+        "state": "50cfef40ae94aae1c0b6f40fd483564c26a3b7a1b59402d3d3f5a3b855083071",
         "rng": 207689,
         "audio": "2c8ec918b7030536a7d090b80e386ca6243c8c125adc19694e00ecaeb6f6ce77",
         "audioCalls": 1167,
         "store": "5fd67bbc90753c7a4c72eacc670be384ab33bf649419722140b6e58bcbad09c0"
       },
       "level-1:radial-swipe": {
-        "state": "35ae506cef8e0b6a8cd7697d65fa882f4bacfe655bd64c2272e01fa7a786b697",
+        "state": "038c4674d227d9f19b7cd2e836b7da9c4089db0c089caec2be953d189e159003",
         "rng": 207705,
         "audio": "c15506ac6ca454aa1cd9522f618df1284f0f6ff8322cc4bfdf342397df596c3e",
         "audioCalls": 1450,
         "store": "5fd67bbc90753c7a4c72eacc670be384ab33bf649419722140b6e58bcbad09c0"
       },
       "level-1:keyboard-repeat": {
-        "state": "006c45fd2051e9906ac6fdd547bebc2445e2e7c8d8773679b0db6f3cf8adc96c",
+        "state": "2488df57842e709a302b2272490bc1f69d2656048c324f2f455ea21d9a00c064",
         "rng": 207729,
         "audio": "2b36f623f9fa131440d0e7f714b4a0569c2b2bcb281675998d941e8affb471f5",
         "audioCalls": 1798,
         "store": "5fd67bbc90753c7a4c72eacc670be384ab33bf649419722140b6e58bcbad09c0"
       },
       "level-2:moving": {
-        "state": "464dc73bd5811064cac07635b16d53c96b6c95f09bdcb912afa961e36c75fa32",
+        "state": "bcbbc1dd9f91e34a41e3c0f8bc6f340b0861f740f8bd04421f86b0e3628d8615",
         "rng": 207729,
         "audio": "7095c156088a97ff3379113f22dc11b8caa957c6774fcad13deb4f2bd62f038e",
         "audioCalls": 2163,
         "store": "35fe9405cc4cc33f450558fab03d0398be2f187999bde0ba47bf722239276adc"
       },
       "level-2:held-tap": {
-        "state": "688aea559453f71ed4dba79c320a6e0416f8c8c7d573986b630b479f33d02d09",
+        "state": "6aaac95433d7d4060ab0d452e577d2409062f63ae063d3f4d62cc2228f6c2a24",
         "rng": 207733,
         "audio": "4f9c92c0f3860d79727874ab8ba0083ec3cafa9a0b0111bc35a776927ba9112a",
         "audioCalls": 2435,
         "store": "35fe9405cc4cc33f450558fab03d0398be2f187999bde0ba47bf722239276adc"
       },
       "level-2:committed-tap": {
-        "state": "5039fa5a63cb8da99a112a8984605a6702895551bb1bb9eb4b1fbb75e14e4d7b",
+        "state": "874ba3cccb157bfe7f51a8f97d62fee17bdba391dbaf9ad1c81ebe65e778b274",
         "rng": 207761,
         "audio": "22404b28428f0f0ae0ba6d86f1852476e17c61bee90155f4f2340fe34adaca19",
         "audioCalls": 2715,
         "store": "35fe9405cc4cc33f450558fab03d0398be2f187999bde0ba47bf722239276adc"
       },
       "level-2:screen-swipe": {
-        "state": "0fd0c5e9b32b00c8d640b4c6538d086d10cbecd1c98c21ac3acec69fe3dc0566",
+        "state": "9e16be2d913cd3751b60bb2417a6b5c7748071c613d31208a28dfddf0cf26a4a",
         "rng": 207761,
         "audio": "2a4b0dea6452e1862a60b03a6ea764b0eea619dcb512f36c8fdceb5eb17c1a87",
         "audioCalls": 2997,
         "store": "0da630a63c94371d5235fe3fa31373f80d0e53d567f9fe19c2d5777625e7b135"
       },
       "level-2:radial-swipe": {
-        "state": "28c871de14d6b63745ca2ed31333164869b9edb919b0dc0017e927d3d1f0c602",
+        "state": "99005b5ed0c1aca4d14b3d39d2f652e1d78668899168ae5994cc45936fc600e3",
         "rng": 207765,
         "audio": "bc6f3a5a9027837ad194d66b10fbb80a9e3cbc48a38fa0e884f75dda40e9cc48",
         "audioCalls": 3399,
         "store": "0da630a63c94371d5235fe3fa31373f80d0e53d567f9fe19c2d5777625e7b135"
       },
       "level-2:keyboard-repeat": {
-        "state": "2b8d411183103d3e04f4621fd258fc70c588a8ce0df702f5b6c1bd8d0402d56a",
+        "state": "ca4433b29f5a5b850ed44859857e7387b92ec5c88096854a5e49a7305f210e1a",
         "rng": 207789,
         "audio": "11f38a36b6e20ad8cd3ce69f8d0fa09aa052346d021472a8886188f622216732",
         "audioCalls": 3776,
         "store": "0da630a63c94371d5235fe3fa31373f80d0e53d567f9fe19c2d5777625e7b135"
       },
       "level-3:moving": {
-        "state": "f010525d54c5831a180fb8ed9a1f17bdfd29606d7a3078417ba15deb35f7cc41",
+        "state": "acf5a9c457f797deb4b9ee4acecc97c6f55a15b151041f0e92414066cec983b6",
         "rng": 207789,
         "audio": "2ed7b9493083bf5dbebf164e17215d30cbb792ff5a5599e67aee3e01424d0978",
         "audioCalls": 4383,
         "store": "13ad7d903f968d57d6305fd2ed30407798ad4b0534ab928ad91f58cbf77e9dd8"
       },
       "level-3:held-tap": {
-        "state": "c3eecd8c1bb29d7a3d95e351219c5b0fec2c4ec0f92a4d11ec5dfdb64eed7147",
+        "state": "5397cebbd07896ca8c0e16af8d67cc1d192ca0eaa8030e0956c5008ac36e9482",
         "rng": 207793,
         "audio": "ba037c728cb6a7bedef9cf9d04293e323574e5fea2d214b24f3818331a47fa1c",
         "audioCalls": 4482,
         "store": "13ad7d903f968d57d6305fd2ed30407798ad4b0534ab928ad91f58cbf77e9dd8"
       },
       "level-3:committed-tap": {
-        "state": "b4bc8922d650a6d958476e2adfdba72ab69ebd398614630e163106ca519b087f",
+        "state": "806519ad9359626de119b44a6d8ab96bff34d4bbc39e64e6c5e03d748f2e2254",
         "rng": 207817,
         "audio": "eaa50121c92b93a5f157690d65365dc19f469638f0423d5b855d8786b6161fe1",
         "audioCalls": 4860,
         "store": "13ad7d903f968d57d6305fd2ed30407798ad4b0534ab928ad91f58cbf77e9dd8"
       },
       "level-3:screen-swipe": {
-        "state": "1381914a1fe4d3f3edc7aac4b1f3c173310264e2019eb56ea60347694f382988",
+        "state": "1efb223e7e81938ff0cd0e442554c02306f0ac64692bcacfd95072965bc2e92d",
         "rng": 207821,
         "audio": "6944695abe1151f9b4e0fc336b5cf7a1866e17e81ddc39310b461acf26f43ac2",
         "audioCalls": 5284,
         "store": "13ad7d903f968d57d6305fd2ed30407798ad4b0534ab928ad91f58cbf77e9dd8"
       },
       "level-3:radial-swipe": {
-        "state": "74185cec8e7f509c2e3632c9d139531fa31516a1b5f73223d6d8c98787620b68",
+        "state": "5ce6ae5659b8f2b2e752ecde1238f4e86994fbc5b7a446be323f409225a17d5f",
         "rng": 207825,
         "audio": "a1c607834081afd68c95b7941a56a06f2bfbc1ff6e93e1dee979e3906c578eb8",
         "audioCalls": 5624,
         "store": "13ad7d903f968d57d6305fd2ed30407798ad4b0534ab928ad91f58cbf77e9dd8"
       },
       "level-3:keyboard-repeat": {
-        "state": "e2b0aab0e642994f4c21e188284df5dcedaaf8c1fb9d79269240f1fdb7834d95",
+        "state": "d54c614502e743841f5b06162d87fc9f97305e547e5f0034b24a36fd981e77ee",
         "rng": 207853,
         "audio": "bbf42e24fece54a88bef0c38cb939ab3ab0a004b7d8071240bdc00c56aa02f6e",
         "audioCalls": 5916,
         "store": "13ad7d903f968d57d6305fd2ed30407798ad4b0534ab928ad91f58cbf77e9dd8"
       },
       "level-4:moving": {
-        "state": "aed80d32ebb4cf175feb6e53e6303c2096d330512dbcfbaf914ab96938dbbf30",
+        "state": "015816396fdafe11e91af7feb574cd84191d0ad767fcacf2ad6252418ed03210",
         "rng": 207853,
         "audio": "9ee80a0bf0ae9cf55f4a8a03947c55c78ddeb7ebcb0991363526c8a6d86b2597",
         "audioCalls": 6473,
         "store": "9e1cfe5c38155daca6aaf43817c92f19de2c6a7ab14bf4cb23299d7fe34e4117"
       },
       "level-4:held-tap": {
-        "state": "29009924a5a0a37dd5258c606fe3e094e46768cd624482248502f8de26408008",
+        "state": "fbf6e36ccdd6245b24dfa7540d981134800a9e73a054e71110c59acf3a0b5d25",
         "rng": 207857,
         "audio": "2abe7e740decc86c65a75ee495e82b32391d11702d429636410ae095eb4267e6",
         "audioCalls": 6572,
         "store": "9e1cfe5c38155daca6aaf43817c92f19de2c6a7ab14bf4cb23299d7fe34e4117"
       },
       "level-4:committed-tap": {
-        "state": "50444f47b6ed999299261041e278693226c99ff687c00d0c347ce417dacf3b36",
+        "state": "2742cf588efc93d9ac9a247c38b7d5ff041f0e1f627a3b46b1e9e6aa1ce7f93c",
         "rng": 207885,
         "audio": "417f4807df508e254e159e63f93af6d329631f72dac9bf4080e365d0618fd621",
         "audioCalls": 6947,
         "store": "9e1cfe5c38155daca6aaf43817c92f19de2c6a7ab14bf4cb23299d7fe34e4117"
       },
       "level-4:screen-swipe": {
-        "state": "3fe9a527578f4371aea619d1ce5c591dfbddcc6fc752b5e45ae010557b0969a1",
+        "state": "e1e67bbbfef802bd7f42a5679af84e1d0f0524d11d649ea32aea6551b831a9cb",
         "rng": 207941,
         "audio": "cc44598825feb6b61953bbe7cadddb390b9466161220c8738354ad4e28bea644",
         "audioCalls": 7418,
         "store": "9e1cfe5c38155daca6aaf43817c92f19de2c6a7ab14bf4cb23299d7fe34e4117"
       },
       "level-4:radial-swipe": {
-        "state": "6868eb60e7fcef7ab533bb3710f1edaabb63ede6cdd79f3a66ae7f3f5f896f07",
+        "state": "4ff3b6bd382a7f4bd7ec0ba24d2b05cd856dc865f5df83a2b597e2cd2ff612b0",
         "rng": 207945,
         "audio": "2ede122d879fa4d7238654bdc2717d3abc99783262b71683a716286c8e9bcc54",
         "audioCalls": 7950,
         "store": "9e1cfe5c38155daca6aaf43817c92f19de2c6a7ab14bf4cb23299d7fe34e4117"
       },
       "level-4:keyboard-repeat": {
-        "state": "8050a4596241055341adec134228ba0e80ec307cd55aa3d61717ecd18e198b76",
+        "state": "ad4659e6ba1f6573cf58da133ef70d5e12cedc956822f006cfb62f383a048d37",
         "rng": 207973,
         "audio": "bab5952b029eb106f5bef6e04b330ff1754e2829330b9c1e27ad18bad529f004",
         "audioCalls": 8341,
         "store": "9e1cfe5c38155daca6aaf43817c92f19de2c6a7ab14bf4cb23299d7fe34e4117"
       },
       "level-5:moving": {
-        "state": "17ce12691e78c4e46babc61c4278d629117dd3960ac7fab2189b264916b6cbe8",
+        "state": "d705ebf060af75c3efe984d61741a6f7757bf7a78fb611ffa9bb3c689d70c33a",
         "rng": 207973,
         "audio": "62570581061cf3b4f6639f43c94580727e79df23da660405231c3e71b4d97169",
         "audioCalls": 8728,
         "store": "60d53f145bdf9284e8e951d3e5ac72cbe940d9b88eaa9dc6ed08bea0cb4fe9cb"
       },
       "level-5:held-tap": {
-        "state": "a2447106fa6c657641f13e594fc1d93916cd13b14978f1c690bfda0e03979bc2",
+        "state": "62065d32d22a838e79aa053e2623f4b2da6e61c4d5d6b8af65f3e10008ef6bb6",
         "rng": 207977,
         "audio": "b7ffcba37502cae2c792725877773aaabd0fa88956e00a9f954ea7f06ee1713d",
         "audioCalls": 8854,
         "store": "60d53f145bdf9284e8e951d3e5ac72cbe940d9b88eaa9dc6ed08bea0cb4fe9cb"
       },
       "level-5:committed-tap": {
-        "state": "352f203a9826b6420446dfa385f3a70907457569dd89d7eaf418f4690a6228e8",
+        "state": "f8c40a6f5c91ef61f245af264eaa6496698fa7ddca696e681e91298bfbf0dd39",
         "rng": 208005,
         "audio": "98c3d707b1fb614a17663e1ff90cffd31a4d69d7618080fa6d1898893e7313d6",
         "audioCalls": 9118,
         "store": "60d53f145bdf9284e8e951d3e5ac72cbe940d9b88eaa9dc6ed08bea0cb4fe9cb"
       },
       "level-5:screen-swipe": {
-        "state": "1fb786a6df4b6476e1bf9c1cdec17904831cfaf85db2989f19006baf3af8b71a",
+        "state": "e5170edc2b7d05953449886f072093caf0174bfafd1ffe4fc5cd2a64170fb948",
         "rng": 208005,
         "audio": "19fcc6e12c8fe30c1b9dbfa0f37bafbbe9c6937b4a5d3503c09d20b2dbc0417b",
         "audioCalls": 9436,
         "store": "60d53f145bdf9284e8e951d3e5ac72cbe940d9b88eaa9dc6ed08bea0cb4fe9cb"
       },
       "level-5:radial-swipe": {
-        "state": "cbae83e683fb797c752c02582e22f577f57f8ecc4727715dd026a0313975a026",
+        "state": "169fe3bb5f29ee212641870d9196db278cf4c8baf74f909664d2c3bb07c61af3",
         "rng": 208009,
         "audio": "3ebe49834d67fa3c586dc3edf89d3de8ebee82c54066ac477ab0cf83552c31f0",
         "audioCalls": 9788,
         "store": "60d53f145bdf9284e8e951d3e5ac72cbe940d9b88eaa9dc6ed08bea0cb4fe9cb"
       },
       "level-5:keyboard-repeat": {
-        "state": "16d3c836f9971afc058dbaaf908725fc496c063948964c96ed1fd8293845340e",
+        "state": "f0974083a736284e1e05dd4ce4ebd5fabe9a38ce36ffdfbde6e235cc77c1bacc",
         "rng": 208037,
         "audio": "31aae3725f7756ee8976d927f7d5ba69e838ee418d4d9f1d5f392ecba18118b0",
         "audioCalls": 10035,
         "store": "60d53f145bdf9284e8e951d3e5ac72cbe940d9b88eaa9dc6ed08bea0cb4fe9cb"
       },
       "level-6:moving": {
-        "state": "f4facced3e33cbc0ff7e46647db04a396fa23f398eb2b08973727948348a5bc1",
+        "state": "7e0ba314b94a9fbd87d27d1ed8c961a89fbc644415da1adbdd4bd76e0b404220",
         "rng": 208037,
         "audio": "185c69230a5fb2df81e5c0907dbdd1759d1a2505f0aae91a0a7567afe3f49771",
         "audioCalls": 10713,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "level-6:held-tap": {
-        "state": "cd4cc0132fcedead870551d150d7b4770f11bc3fd636e0eb7061021fcb2c5a6c",
+        "state": "dca5e5ba9d95d6945f3a0e63a2b8703d58c2166f5c9f8569bb4f520b79312eec",
         "rng": 208041,
         "audio": "6a4f5dc24294ddc91e20dc87831610acf4e9f161b689f8f5dea5839a38dc1d39",
         "audioCalls": 10900,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "level-6:committed-tap": {
-        "state": "7bb5d0b132b8c0d0d646521627b04cc66c4ed8f777db2eedbbb4ab2a83db74d3",
+        "state": "9140fee43b74befbfb9802c7435842989699a04adece66823cb7ae390fb1ac91",
         "rng": 208069,
         "audio": "86d34c1c8ad2969a08e98a0b69c36be3f4b2fd3880a3c85806ffe20cc0c89709",
         "audioCalls": 11163,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "level-6:screen-swipe": {
-        "state": "447b6aa7e3caf29bdd7fc6235f78fc7e42c2f75f19fecec5977026e0daf04c37",
+        "state": "8e7731207dd61de6dbbdab489c083a36e6c4d98336e4d3e7b4f1b19234d4f79c",
         "rng": 208069,
         "audio": "e04cffc24f4e068cb17348ce8cbf6973a27f0e2eb1e22927242abe1527ff3b16",
         "audioCalls": 11445,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "level-6:radial-swipe": {
-        "state": "863c4f2037900ceb4f22488c9eecf398f881b350c63c4466ca76853d2f217d65",
+        "state": "7661e316a78fb28fb0c4b3adb7067463f1b4b4101fa45982e4aedd60d4b8bfe6",
         "rng": 208073,
         "audio": "9201b3c4c0a0a5bc38caf11fede226f872d694cc65f6fa1e7d3d44ccd49d8307",
         "audioCalls": 11775,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "level-6:keyboard-repeat": {
-        "state": "07fa4200fc34459fcf18fcacef7f6323e9224f2b49219da8b7d5f1131f7036f8",
+        "state": "9e0c8db7ab4090f14d4bdc7df992bc7768845a3f41b89b4b04a83406a8ea5923",
         "rng": 208101,
         "audio": "acc724cfd020d6bc0565b4e7c31a2f608ebd31dc4530d0e4f0d987eefef67f48",
         "audioCalls": 12060,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "pause-frozen": {
-        "state": "323f04ff02133a8482d2528ee766f374c3f7491d4ca2ef9799d8094b1fbcc031",
+        "state": "57cd34e6c8ac6558abcc7c0d95e024a021e1c55fd008f75a232c1a9baaeec021",
         "rng": 208101,
         "audio": "3fe71f0527889d7cbb8da6ebc879c666de2b038592af41faba51f553792d3c7a",
         "audioCalls": 12066,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "resume-count-in": {
-        "state": "556105f915f8661e5260a3c70edf12f07dffb883c8c2c5b7e4f20612b8a8774f",
+        "state": "f984ccc3d46beb2460f982af947a5141cd73ed91f00f0bd6e5d05635bd24ba5f",
         "rng": 208101,
         "audio": "3fe71f0527889d7cbb8da6ebc879c666de2b038592af41faba51f553792d3c7a",
         "audioCalls": 12066,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "resume-live": {
-        "state": "8e1562018c91654190efa44696cf9d0f68772af15399c2796d19dd5b9650fd5f",
+        "state": "f79b41676c2a0cf646629ea34300eceed9e447f7e439f3a3b9848e40fba1bce5",
         "rng": 208101,
         "audio": "13469046da376200a181c255dfeba51615783045ae22a85fd4ebe1c200a353e0",
         "audioCalls": 12141,
         "store": "7c32464a60a14927a1e7455c03d18337984267716e8188d22a58ce7baaba8416"
       },
       "power-shield": {
-        "state": "baaafe29ca91b17ce501b58a7fd8796d635d8e8de5c8ecec68102be03ffaf167",
+        "state": "ae67fc06469dcccd33a1a90dace0c25f4f1cf711ffdf9f3911e02e63cfa1aaed",
         "rng": 208157,
         "audio": "84b5f89424ddfd9ad9b570ad4d8cac26120a96aa631777f09a63817bf0b6cd39",
         "audioCalls": 12308,
         "store": "7441aec41cf8881db090127cd98434b52f3757e7e2fb8b5d3e10fc336741a304"
       },
       "power-warp": {
-        "state": "7a4c20e8767f283b458a46cdc1edff99727f8412198dfa8e0e042deba0dfec9a",
+        "state": "1a714b887ef73e1d361b08d404a04eb3e8168f169c59070e08da81243596047c",
         "rng": 208213,
         "audio": "d5da9366ee15dbdd42eeb752cf863069308ab981ca87af8efcfd7b3ae810bde3",
         "audioCalls": 12455,
         "store": "7441aec41cf8881db090127cd98434b52f3757e7e2fb8b5d3e10fc336741a304"
       },
       "power-nova": {
-        "state": "fd2c63aca7a87ae3cf1c92be6ed56484cd0f5387a48c07f587699919e3c606ad",
+        "state": "3a243d6c90d4ab09d4e08a298ea56ba2bd09ae0df301c7ad79a3a5c63e435052",
         "rng": 208409,
         "audio": "1614edc23e6fc38099aa6f6cbf0cfbffb8debdc494d8b5e266a53c64db19be1a",
         "audioCalls": 12788,
         "store": "7441aec41cf8881db090127cd98434b52f3757e7e2fb8b5d3e10fc336741a304"
       },
       "power-spot": {
-        "state": "caca92a5767a9ea4bdf7d054a54f89638d1b6a3fd01ff03a51c17043bce25089",
+        "state": "d9df6d793e653325f595fd357ca14dd2284da740803f8f86fee9d3cd38e2b629",
         "rng": 208489,
         "audio": "6bb5f1746eb7ab768305165994159559cf68cc7f89abb6acebfbc5b64fc81c18",
         "audioCalls": 13095,
         "store": "4504f87b4d94f479b4310fc69788747fec632a4526f067dc1146007c104d1101"
       },
       "power-hyper": {
-        "state": "6a95de9ec8dda42dcc2e66b64f99ac2decd84f581e1dec15c01c305626c29b0a",
+        "state": "81687169644ed0ce103c39b173c39a4e0964046b5d553f9ea23c4169b006ea0b",
         "rng": 208641,
         "audio": "7be57429d84d381790f38b2c2e2de9d814b7d95e18d00b67b7f171bb494a7ddc",
         "audioCalls": 13343,
         "store": "ddbeb9dba603c44512a53906d0ecbf35b042da137fba81c0df41b2695f918675"
       },
       "power-mirror": {
-        "state": "0a1316a3f34a6c13595191ed65dd2ad324300b9844d0b32abefa74a0757a8951",
+        "state": "53fd46a09e15a3454d88a038e2528e55b9b30ec2c7102925bca34d1f78642ae1",
         "rng": 208773,
         "audio": "1723d849cff3f720ec33769d8c353a229bd2c4009579b999ef029902b39c54e5",
         "audioCalls": 13895,
         "store": "7026013bc2c2209b920bc7b6940c2759484c35c460d3ff265bb8aa1cbb96a2d4"
       },
       "power-scorch": {
-        "state": "24bd244d041074f0b17f50cfc23f0e1be0fb54246b497e999837be799615515a",
+        "state": "ba832a1a8b70b346bf0b4fe3c747e1864c218a4e91000c850fb8e411baf47de6",
         "rng": 208853,
         "audio": "b7e2fc4b1cc2ee863c4ff6bee2f62126795da2e506fa0a60f2a63bb1d285b17d",
         "audioCalls": 14238,
         "store": "fe846a734047b095b6c6f009f4ae495f00af9e8dcac7308334008bbfc8ed6393"
       },
       "power-slip": {
-        "state": "8f933dcbcf67c2829b20eeaa8e8c198ab017c8a54eddd78ec14911f1a23da498",
+        "state": "6d2b11c4188130bd00b1857faa9a217d751bebcff83a59159604be2b50425ca7",
         "rng": 208917,
         "audio": "ecefb121cf2e7f98bd551f7e0fec86ea683f00e3c5e9aabd46c30fa6deff1da3",
         "audioCalls": 14731,
         "store": "b1f6b10083ed48e4d1241ba60ea0bb1a9fcaaeb4aa0629f46d89b052591d5442"
       },
       "power-trail": {
-        "state": "d2d30b13109a9b31aa8ab919fd818b66e8710dd5dc731f98cf0618c44456faad",
+        "state": "41795e49457dd70dd99c8a0f798b0ae243d777433ef29392077a3d12be8c5f81",
         "rng": 208977,
         "audio": "b263eb269a36291b598bd9c12a1b70eee6192150806f62accd2813abae2e96d0",
         "audioCalls": 15007,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "starfall-active": {
-        "state": "36e1a39b72460dc3c5fd3fb09274c4511a98551a981b6dd1c3a81de189098d45",
+        "state": "b2dfcae3988548f280e55faeac41d6a8e7fa4504edd0730d6074650a52955490",
         "rng": 209705,
         "audio": "ff63857d81fbac4d261778558bc886221e9377bf193712a7f2ebd509cb9fe76f",
         "audioCalls": 18112,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "black-hole-opening": {
-        "state": "98f2aa93809dff1714626d0dccc5baf3fb15fc5838bc3736d4a68df21a946a23",
+        "state": "0ed8d8e9a023282cc6df776d431d82de9ed6e8da8410bc19055d65c9a5303150",
         "rng": 209705,
         "audio": "0e1818016192637a330e8544baec50111b69478c4814a4f338100e9433f62174",
         "audioCalls": 19283,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "black-hole-inner-charge": {
-        "state": "ceb86529c5d8e82d70214c2f6b25147ee4751291d488bb99c4ed1cef98426cf4",
+        "state": "fcaa85e33c2960f04606f78bf51636525ee74d8360819cbae04038e6cb6cdd9c",
         "rng": 209705,
         "audio": "7f65e4fc37cafeb2f3dc45f858145032178333e9810ec2acb56f847dd4a49a1b",
         "audioCalls": 24096,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "black-hole-escape-and-reward-resume": {
-        "state": "db718d96e1238a9b34729d6af8f39d5f3993b09315b885b1b812e542f14e482e",
+        "state": "9b6f2d28124bf4c2aa10c5e4372f5233e5cc4e278fa3f37cd19930f38e7cf1ce",
         "rng": 209761,
         "audio": "dafdfdcda449e58442e0765efba860e51c4896c020a8bc9d76ec06e8d8111a82",
         "audioCalls": 25906,
         "store": "614451d79207492d7e8f28e6c1639b69865f9af778ba296260e597b22b581413"
       },
       "death": {
-        "state": "ae8bcfab640d6a44a1620b11686560fa2c927ef0a7754f577526a424d1f75efb",
+        "state": "147e4f221339604005ddaf5e509d740cebefbc16cc5101f1604f628c8cc10d69",
         "rng": 209929,
         "audio": "42566995e62692a4e36298a6c2af587259bbdddc9c6e0760e5e0b8bce754045e",
         "audioCalls": 26488,
         "store": "a42a928fd7b7b9809f48d879a2a54e3ed30b892f412836a9aa59605713228783"
       },
       "retry": {
-        "state": "092b8cbddf75c2c29a9f17b2e0f67e0944405a1ef4399641e24589ca7833db96",
+        "state": "3d9c97ebd0ef728cab437807d5b969820b8ecca8e7fda03e265cb716f99da911",
         "rng": 209929,
         "audio": "3fa5bd875111be832dc0883f466b58c0c6a820257f7526ac473ca0edac2bd9c8",
         "audioCalls": 26818,

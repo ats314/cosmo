@@ -115,6 +115,24 @@ speed are untouched, so the peaks are as tall as before. After the change the
 same bot measures 31-33% crowded and 28-33% calm on levels 4-6, and the mean
 board drops from 7.1-8.0 shards to about 5.7.
 
+### The rest has a purpose: constellations
+
+A lull with nothing in it is a wait. At the same 21-second mark, on every
+level, five linked stars are laid around the board ahead of the comet,
+stepping across rings (`layConstellation`, `conTick`, `conCatch`). They are
+ordinary stars. Catching all five within the nine seconds completes the
+figure: `CON_PAY` (30) times the level, a CONSTELLATION popup, and one small
+mark above the arena that stays for the run (`G.cons`). Missing one fades the
+rest and costs nothing. The links are dashed while a star is waiting and solid
+once both ends are caught, so the picture filling in is the progress display.
+
+On levels 1-3 red keeps arriving while the figure stands; from level 4 it is
+the rest. It arrives on the clock rather than on a roll so it can be
+anticipated. It is skipped, for that cycle only, during teaching, Starfall,
+the finale and a black hole, and never appears in the lab. The mirror leaves
+its stars for the player, as it does the star trail's. The tally is per run
+and is not saved.
+
 Levels 1-3, the lab, the intro and the black hole never rest. The window is a
 fixed shape on the level clock, not a reaction to how the player is doing, so
 it can be learned and it cannot be farmed. Whether nine in thirty is the right

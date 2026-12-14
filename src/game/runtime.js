@@ -4693,6 +4693,64 @@ function breathing(){
   if(LAB.on||G.intro||bhActive()||(G.level||1)<BREATH_LEVEL)return false;
   return age()%BREATH_PERIOD>=BREATH_PERIOD-BREATH_REST;
 }
+/* ---------- CONSTELLATIONS ----------
+   The thing the rest is FOR. Twenty-one seconds into every thirty of a level,
+   five linked stars are laid around the board ahead of the comet, climbing
+   across rings. Catch all five before they fade and the figure is yours: it
+   pays, and it stays in the sky for the rest of the run. Miss one and it
+   simply fades; nothing is taken. On levels 1-3 the red keeps coming while
+   it stands; from level 4 the same nine seconds are the rest, so the calm
+   has a purpose and the purpose has room.
+
+   It is on the level clock, not a roll, for the same reason the rest is: a
+   thing that arrives on a beat can be anticipated, and anticipation is most
+   of what a chill game has instead of pressure. No new input: the stars are
+   ordinary stars, caught the ordinary way, and pay the ordinary way too. */
+const CON_N=5,CON_SECS=BREATH_REST,CON_STEP=1.05,CON_PAY=30;
+function conReady(){
+  return !LAB.on&&!G.intro&&!bhActive()&&!FIN.on&&!starfallActive()&&G.teach<=0&&G.state==='playing';
+}
+function layConstellation(){
+  const n=G.nRings,m=Math.max(1,2*(n-1)),r0=effRing(),pts=[];
+  for(let i=0;i<CON_N;i++){
+    const k=(r0+((i+1)>>1))%m,ring=n<2?0:(k<n?k:m-k);
+    const a=(G.angle+G.dir*(0.9+i*CON_STEP)+TAU*2)%TAU;
+    pts.push({a:a,ring:ring,got:false});
+    G.stars.push({a:a,ring:ring,t:0,life:CON_SECS,con:true,conI:i});
+  }
+  G.con={pts:pts,got:0,t:0,done:0,pay:0};
+  say('Constellation: catch all five linked stars',2,3);
+  cueTone(function(w){for(let k=0;k<CON_N;k++)note(PENT[2+k],AC.currentTime+w+k*S16,0.16,'sine',0.018,2400,0);});
+}
+function conCatch(s){
+  const c=G.con;if(!c||c.done||!c.pts[s.conI]||c.pts[s.conI].got)return;
+  c.pts[s.conI].got=true;c.got++;
+  if(c.got<CON_N)return;
+  c.done=1;c.t=0;c.pay=CON_PAY*(G.level||1);
+  G.cons++;G.score+=c.pay;G.scorePop=1;
+  popup(cx,cy+radiusOf(0)*AY+30*u,'CONSTELLATION +'+c.pay,COL.ember);
+  cueTone(function(w){for(let k=0;k<4;k++)note(PENT[4+k*2],AC.currentTime+w+k*S16,0.34,'triangle',0.026,2600,0);});
+}
+function conTick(dt){
+  const c=G.con;
+  if(bhActive())return;
+  if(c){
+    c.t+=dt;
+    if(c.done){if(c.t>(c.done>0?1.8:0.7))G.con=null;return;}
+    let left=0;for(const s of G.stars)if(s.con)left++;
+    if(left+c.got<CON_N){
+      /* One faded or was swept away with the board: the figure cannot be
+         finished, so it goes quietly rather than leaving orphans to chase. */
+      G.stars=G.stars.filter(function(s){return !s.con;});
+      c.done=-1;c.t=0;
+    }
+    return;
+  }
+  const cyc=Math.floor(age()/BREATH_PERIOD);
+  if(cyc!==G.conCycle&&age()%BREATH_PERIOD>=BREATH_PERIOD-BREATH_REST&&conReady()){
+    G.conCycle=cyc;layConstellation();
+  }
+}
 function emberCap(){return Math.min(12,Math.round((3.5+dl()*0.004)*G.nRings));}
 function emberGap(){return Math.max(0.30,(1.35-dl()*0.003)/G.nRings);}
 
@@ -5183,6 +5241,7 @@ const G={
   dropsEarned:0,loopN:0,nearN:0,bestCombo:0,holdTimeout:false, /* play-style aggregates for run_ended */
   stars:[],spikes:[],pows:[],parts:[],trail:[],rings:[],pops:[],arcs:[],laps:[],novas:[],
   stop:0, /* hitstop: freezes the comet while the celebration plays */
+  con:null,conCycle:-1,cons:0,
   starT:0.6,spikeT:1.2,powT:6,powN:0,introN:0,shake:0,tier:0,banner:null,featT:0,
   sauT:0,   /* earliest G.t another saucer may arrive — see saucerOK */
   runs:0,didReverse:false,didHop:false,didLap:false,
@@ -6039,7 +6098,7 @@ function updateOrbMotion(dt,sdt){
     for(let i=G.stars.length-1;i>=0;i--){
       const st=G.stars[i];
       /* The offered route belongs to the player, not the automatic collector. */
-      if(st.trail||st.mag||st.ring!==mr||!sweptHit(st.a-Math.PI,mtol))continue;
+      if(st.trail||st.con||st.mag||st.ring!==mr||!sweptHit(st.a-Math.PI,mtol))continue;
       G.stars.splice(i,1);
       const mp=posAt(st.a,radiusOf(mr));
       const mpaid=Math.max(1,G.combo);
@@ -6424,7 +6483,8 @@ function startGame(){
      run: powN keeps counting this level's placements for pacing and telemetry,
      while introN is the only thing the trio branch reads — so level 2 of a
      climb opens with the hypernova guarantee, not a re-run of the syllabus */
-  if(!carried)G.introN=0;
+  if(!carried){G.introN=0;G.cons=0;}
+  G.con=null;G.conCycle=-1;
   G.sauT=0;
   if(G.level>=2||LAB.on){
     /* didHop is NOT forged here any more — tierIndex exempts level 2+ from
@@ -6935,7 +6995,7 @@ function finishIntro(){
   /* The taught second ring stays. Start the normal level clock here, without
      restarting the run, deleting earned score or teleporting the comet. */
   G.nRings=Math.max(2,G.nRings);G.tier=Math.max(1,G.tier);
-  G.started=G.t;G.diff=0;G.starT=0.6;G.spikeT=1.2;G.powT=4;
+  G.started=G.t;G.diff=0;G.starT=0.6;G.spikeT=1.2;G.powT=4;G.con=null;G.conCycle=-1;
   G.stars=[];G.spikes=[];G.pows=[];G.lapAcc=0;G.lapEmbers=0;
   G.banner=null;G.teach=0;G.teachKind=null;G.teachHint=null;G.sayFx=null;ANN.length=0;
   G.invuln=Math.max(G.invuln,G.t+2);
@@ -8539,6 +8599,7 @@ function update(dt){
      the thing it drives now agrees with it about what a second is. */
   const bdt=BH.phase===2?dt:sdt;
   const rest=breathing();
+  conTick(rewardDt);
   G.starT-=bdt*(rest?BREATH_STARS:1);
   if(G.starT<=0&&!FIN.on&&!starfallActive()&&G.stars.length<emberCap()){spawnStar();G.starT=emberGap()*rand(0.75,1.4);}
   G.spikeT-=bdt;
@@ -8569,12 +8630,13 @@ function update(dt){
   /* embers */
   for(let i=G.stars.length-1;i>=0;i--){
     const s=G.stars[i];
-    if((s.trail||s.mag||s.starfall)&&bhActive())continue;
+    if((s.trail||s.mag||s.starfall||s.con)&&bhActive())continue;
     updateMagnetStar(s,rewardDt);
-    s.t+=(s.trail||s.mag||s.starfall)?rewardDt:sdt;
+    s.t+=(s.trail||s.mag||s.starfall||s.con)?rewardDt:sdt;
     if(s.t>s.life){G.stars.splice(i,1);continue;}
     if(starTouchesPlayer(s,er)){
       G.stars.splice(i,1);
+      if(s.con)conCatch(s);
       G.combo=Math.min(G.combo+1,6);G.comboT=CW;
       if(BH.phase===2)BH.score++;   /* what the escape bonus is scaled by */
       if(G.combo>G.bestCombo)G.bestCombo=G.combo;
@@ -11081,9 +11143,52 @@ function pfxRingArc(rr,a0,a1){
   ctx.stroke();
 }
 /* Standing signatures, drawn under the rails and every gameplay object. */
+/* CONSTELLATION: the figure draws itself as it is caught. Links to a star
+   still waiting are faint and dashed; a link between two caught stars is a
+   solid line, so progress is the picture filling in. Completed figures are
+   kept as small marks above the arena for the rest of the run. */
+function pfxConDraw(){
+  const c=G.con,vt=RM?0:G.vt;
+  ctx.save();ctx.lineCap='round';ctx.globalCompositeOperation='lighter';
+  if(c){
+    const done=c.done>0,lost=c.done<0;
+    const fade=lost?Math.max(0,1-c.t/0.7):done?Math.max(0,1-c.t/1.8):Math.min(1,c.t/0.35)*Math.min(1,Math.max(0.25,(CON_SECS-c.t)/2));
+    const grow=done&&!RM?1+0.10*Math.min(1,c.t/0.5):1;
+    const q=c.pts.map(function(pt){const v=posAt(pt.a,radiusOf(pt.ring));return [cx+(v[0]-cx)*grow,cy+(v[1]-cy)*grow];});
+    for(let i=1;i<q.length;i++){
+      const solid=done||(c.pts[i].got&&c.pts[i-1].got);
+      ctx.strokeStyle=solid?'#fff1b5':COL.ember;
+      ctx.lineWidth=(solid?2.2:1.6)*u;ctx.globalAlpha=fade*(solid?0.85:0.6);
+      ctx.setLineDash(solid?[]:[3*u,8*u]);ctx.lineDashOffset=-vt*22*u;
+      ctx.beginPath();ctx.moveTo(q[i-1][0],q[i-1][1]);ctx.lineTo(q[i][0],q[i][1]);ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    for(let i=0;i<q.length;i++){
+      if(!done&&!c.pts[i].got)continue;
+      const r=(done?6:4.5)*u;
+      ctx.globalAlpha=fade;ctx.fillStyle='#fff6d0';
+      ctx.beginPath();ctx.moveTo(q[i][0],q[i][1]-r);ctx.lineTo(q[i][0]+r*0.45,q[i][1]);
+      ctx.lineTo(q[i][0],q[i][1]+r);ctx.lineTo(q[i][0]-r*0.45,q[i][1]);ctx.closePath();ctx.fill();
+    }
+  }
+  if(G.cons>0){
+    /* the run's tally: one small three-star figure per constellation kept */
+    const n=Math.min(G.cons,8),gap=17*u,y=cy-radiusOf(0)*AY-20*u,x0=cx-(n-1)*gap/2;
+    const fresh=c&&c.done>0?Math.max(0,1-c.t/1.2):0;
+    ctx.strokeStyle=COL.ember;ctx.fillStyle='#fff1b5';ctx.lineWidth=1*u;
+    for(let i=0;i<n;i++){
+      const x=x0+i*gap,hot=i===n-1?fresh:0,k=1+0.6*hot;
+      ctx.globalAlpha=0.55+0.45*hot;
+      ctx.beginPath();ctx.moveTo(x-5*u*k,y+3*u*k);ctx.lineTo(x,y-4*u*k);ctx.lineTo(x+5*u*k,y+2*u*k);ctx.stroke();
+      for(const d of [[-5,3],[0,-4],[5,2]]){ctx.beginPath();ctx.arc(x+d[0]*u*k,y+d[1]*u*k,1.5*u*k,0,TAU);ctx.fill();}
+    }
+  }
+  ctx.restore();
+}
 function powerFxUnder(){
   powerFxTick();
   if(G.state!=='playing'||bhActive())return;
+  pfxConDraw();
   const p=posPlayer(),rr=curR(),vt=RM?0:G.vt;
   ctx.save();ctx.lineCap='round';
   if(G.slow>0){
