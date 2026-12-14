@@ -21,7 +21,7 @@
     "@capacitor/core": "8.5.1",
     "@capacitor/haptics": "8.0.2",
     "@capacitor/ios": "8.5.1",
-    "@netlify/blobs": "^8.1.0",
+    "@netlify/blobs": "11.1.13",
     "phaser": "4.2.1"
   },
   "devDependencies": {

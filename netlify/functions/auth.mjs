@@ -9,6 +9,7 @@
    phone and their laptop is the same row on the board and the same player in
    the telemetry, which is the join the whole feature exists for. */
 import { cors, preflight, json, authenticate } from '../lib/auth.mjs';
+import { takeOnce } from '../lib/atomic.mjs';
 import { store, rand, makeCode, cleanName, CODE_EXPIRY } from '../lib/accounts.mjs';
 
 const bad = (req, msg, status = 400) => cors(req, json({ error: msg }, status));
@@ -63,12 +64,13 @@ export default async (req) => {
     const code = String(b?.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (code.length !== 6) return bad(req, 'that code does not look right');
 
-    const rec = await s.get('c/' + code, { type: 'json' }).catch(() => null);
+    /* SPENT ON SIGHT, before the expiry is even checked, and spent ATOMICALLY.
+       A code that survives being presented is a code that can be presented
+       again; a read followed by a delete lets two devices presenting it in the
+       same instant both walk away with the account. takeOnce picks one winner
+       in the store itself, and any storage error on the way is a refusal. */
+    const rec = await takeOnce(s, 'c/' + code).catch(() => null);
     if (!rec) return bad(req, 'that code has been used or has expired', 404);
-    /* SPENT ON SIGHT, before the expiry is even checked. A code that survives
-       being presented is a code that can be presented again, and deleting only
-       on the success path leaves the failure paths as a retry loop. */
-    await s.delete('c/' + code).catch(() => {});
     if (Date.now() > rec.exp) return bad(req, 'that code has expired', 410);
 
     const acct = await s.get('a/' + rec.id, { type: 'json' }).catch(() => null);

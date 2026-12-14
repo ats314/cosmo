@@ -15,6 +15,7 @@
 import { getStore } from '@netlify/blobs';
 import { authenticate, json, cors, preflight } from '../lib/auth.mjs';
 import { merge } from '../lib/records.mjs';
+import { fold } from '../lib/atomic.mjs';
 
 const STORE = 'cosmo-progress';
 
@@ -25,9 +26,9 @@ export default async (req, context) => {
   const user = await authenticate(req, context);
   if (!user) return cors(req, json({ error: 'sign in required' }, 401));
 
-  /* Strong consistency because this is a read-modify-write against a document
-     two devices can touch at once. Eventual reads here would resurrect an old
-     record as the base of the next merge. */
+  /* Strong consistency so a read is current — and a versioned write on top of
+     it (lib/atomic.mjs), because two devices can post at once and a current
+     read alone does not stop the second write burying the first. */
   const store = getStore({ name: STORE, consistency: 'strong' });
   const key = 'u/' + user.id;
 
@@ -40,9 +41,10 @@ export default async (req, context) => {
     let body;
     try { body = await req.json(); } catch { return cors(req, json({ error: 'bad json' }, 400)); }
 
-    const stored = (await store.get(key, { type: 'json' })) || {};
-    const doc = merge(stored, body && body.doc);
-    await store.setJSON(key, doc);
+    const doc = await fold(store, key, stored => merge(stored, body && body.doc));
+    /* Contention that never cleared. Say so: the client keeps the write
+       queued and offers it again, which a false `ok` would prevent. */
+    if (!doc) return cors(req, json({ error: 'busy, try again' }, 503));
     /* The merged document goes back, not an acknowledgement. The client that
        posted a lower record needs to learn the higher one it just lost to,
        and this is the round trip that tells it. */

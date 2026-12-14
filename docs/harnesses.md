@@ -26,6 +26,7 @@ explicit local skip. COSMO_CHROME selects a local Chromium executable.
 | rendercheck.mjs | Actual shader pixels: screen seams, glow alignment/energy, eight world compositions, event contrast, and the Canvas fallback. |
 | enginecheck.mjs | The actual built Phaser app: boot, LAUNCH, pointer reversal, touch ring change, resize, one active scene, and one host-owned loop. |
 | flightcheck.mjs | Original gameplay/input/audio function hashes and seeded behavior; copied presentation data, completion-card glide, wormhole geometry, held-clock stability, departure/reset, and static reduced motion without gameplay, RNG or music changes. |
+| cloudcheck.mjs | The account functions against an interleaving in-memory store, and the runtime against an intercepted fetch: simultaneous saves, single-use transfer codes, two-way session reconciliation, the durable offline queue, and the startup pageview. No network. |
 
 Every tools/*.mjs harness must declare a fast or full lane, appear in the CI
 workflow, and be named here. check.mjs enforces all three. all.mjs reads that

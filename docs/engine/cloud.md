@@ -65,6 +65,34 @@ write into a document the server hands back to every device on the account, and
 "store whatever the client sends" is how a save file becomes an injection
 vector. Adding a synced key is a decision.
 
+### A merge is only safe if the write is versioned
+
+Strong consistency makes each read and each write true. It does not make a read
+followed by a write one operation: two saves that both read the same document
+leave the second writer's version standing, built on a base that never saw the
+first. Bests of 300 and 200 posted together could finish as 200.
+
+`netlify/lib/atomic.mjs` closes that. `fold` writes with `onlyIfMatch` against
+the version it read (or `onlyIfNew` for an account's first document), and reads
+again and recomputes when the store refuses. If contention never clears the
+endpoint answers 503 rather than a false `ok`, and the client keeps the write
+queued. These conditional writes need `@netlify/blobs` 11; version 8 has none.
+
+### The client reconciles in both directions
+
+`localStorage` stays the real store, so a device can be ahead of the server —
+signed in, no signal, a week of play. On every load `cloudPull` adopts what the
+server is ahead on (and writes it to disk, so it survives sign-out), then
+`cloudReconcile` queues whatever this device is ahead on and sends it.
+
+Unacknowledged writes live in `cometloop:cloudpend`. An entry leaves only when
+the server has answered a request that carried it, so a failed request is
+retried — on a widening timer capped at five minutes, and immediately on the
+browser's `online` event — and survives a reload. Pending entries are laid over
+a pulled document, which is what stops a mute chosen offline being undone by
+the copy that never heard it. Signing out discards the queue; the records
+themselves stay on the device.
+
 ## No passwords, and what that buys and costs
 
 The owner's call: *"we don't even need passwords."* So there are none. You type
@@ -73,7 +101,10 @@ key living in the browser **is** the login. No email, no password, no reset
 flow, no confirmation round trip — nothing between a friend and their first run.
 
 A six-character transfer code, single-use and good for ten minutes, moves the
-account to a second device. That code is what makes this a *personal* login
+account to a second device. Single-use is enforced in the store: `takeOnce`
+overwrites the code with a tombstone on the condition that it is still the
+version just read, so of any number of simultaneous redemptions one succeeds,
+and a storage error on the way is a refusal. That code is what makes this a *personal* login
 rather than a per-device nickname: the same person on their phone and their
 laptop is one row on the board and one player in the telemetry.
 
@@ -132,7 +163,7 @@ Two consequences worth knowing:
 - **Every listener in this game is on the canvas except `keydown`,** which is on
   `window`. Without a guard, typing a name reverses the comet on every space and
   mutes the game on every `m`. `CLOUD.open` is that guard.
-- **Seven of the eight harnesses run this file against a stubbed DOM,** whose
+- **Most harnesses run this file against a stubbed DOM,** whose
   `getElementById` returns something that is not an element. This is the only
   part of the game that reaches for real nodes, so it is the only part that has
   to survive not finding any. It found that out the honest way, by failing
@@ -143,17 +174,20 @@ Two consequences worth knowing:
 GitHub Pages still serves the play URL and its freshness contract is unchanged.
 Netlify serves the same artifact with the functions behind it.
 
-`netlify/build.mjs` stages the site by **reading the `cp … _site/` line out of
-`.github/workflows/pages.yml`** rather than restating it. A second copy of that
-list is a second thing to forget, and the failure is silent on whichever host
-got missed: an internal document becomes a public URL on one host and not the
-other. One list, two deploys — the same argument `all.mjs` makes for parsing the
-workflow instead of holding its own list of harnesses.
+`netlify/build.mjs` type-checks and runs the same Vite build Pages and
+Capacitor use, and publishes only `dist/`. It does not run the harnesses; the
+Pages workflow does.
 
 It lives in `netlify/` and not in `tools/` because `tools/` means something:
 every file there is a CI harness, and `check.mjs` enforces it — a lane
 declaration, a workflow step, a row in `harnesses.md`. This asserts nothing, so
 filing it there would either break that guard or hollow it out.
+
+`tools/cloudcheck.mjs` is the harness for everything on this page. It runs the
+real function handlers against an in-memory store whose operations interleave,
+and the real runtime against an intercepted fetch. It proves the logic; it does
+not prove the deployed store honours conditional writes, which only a deployed
+function can show.
 
 ## What is left open
 

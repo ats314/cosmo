@@ -3800,6 +3800,26 @@ let cloudTok=null;    /* {id,key,name} — the whole credential */
 let TELE_ACCT=null;
 let cloudReady=null;  /* resolves with the doc, so storage.get can await it */
 let cloudTimer=0;
+/* WHAT THIS DEVICE HAS SAID THAT THE SERVER HAS NOT YET ACKNOWLEDGED. Kept on
+   disk, because the write that matters most is the one made on a train: a
+   failed request used to be swallowed, and a record set offline then waited
+   for the next record to be set before it was ever offered again. An entry
+   leaves only when the server has answered a request that carried it. */
+let cloudPend={};
+let cloudRetryT=0,cloudRetryN=0;
+function cloudPendLoad(){
+  try{
+    const p=JSON.parse(readLocal('cometloop:cloudpend')||'{}');
+    cloudPend=(p&&typeof p==='object'&&!Array.isArray(p))?p:{};
+  }catch(e){cloudPend={};}
+}
+function cloudPendSave(){
+  try{
+    if(!window.localStorage)return;
+    if(Object.keys(cloudPend).length)localStorage.setItem('cometloop:cloudpend',JSON.stringify(cloudPend));
+    else localStorage.removeItem('cometloop:cloudpend');
+  }catch(e){}
+}
 
 function cloudSaveTok(t){
   cloudTok=t;
@@ -3856,23 +3876,64 @@ function cloudAuthed(path,opts){
 /* ---- the synced document ---- */
 function cloudPull(){
   return cloudAuthed('/api/progress').then(function(j){
-    CLOUD.doc=j.doc||{};
+    /* Unacknowledged local writes sit on top of what the server said: a mute
+       chosen offline must not be undone by the copy that never heard it. */
+    CLOUD.doc=Object.assign(j.doc||{},cloudPend);
+    cloudAdopt(CLOUD.doc);
     return CLOUD.doc;
   }).catch(function(){
     /* offline or signed out: the game carries on with localStorage alone */
-    CLOUD.doc=CLOUD.doc||{};
+    CLOUD.doc=Object.assign(CLOUD.doc||{},cloudPend);
+    cloudRetry();
     return CLOUD.doc;
   });
 }
+/* What this device knows, in the server's vocabulary. Records and taught
+   flags only — the things that merge by max and union, so offering them can
+   never lower anything. Preferences travel when they are changed, not here. */
+function cloudLocalDoc(){
+  const local={best:String(REC[MODE].best||0),gl:String(REC[MODE].lvlMax||1),
+    runs:String(G.runs||0)};
+  if(G.didGroove)local.groove='1';
+  if(G.everHopped)local.hopped='1';
+  if(G.everLanded)local.landed='1';
+  const seen=Object.keys(G.seen||{}).join(',');if(seen)local.seen=seen;
+  const seen2=Object.keys(G.seen2||{}).join(',');if(seen2)local.seen2=seen2;
+  return local;
+}
+/* THE OTHER DIRECTION OF A SYNC. A pull alone makes the server the authority,
+   and it is not: a week of signed-in play with no signal leaves this device
+   ahead. Anything local that the server's document does not already cover is
+   queued, and the queue is sent. Called once a pull has settled. */
+function cloudReconcile(){
+  if(runtimeDestroyed||!cloudTok)return Promise.resolve();
+  const d=CLOUD.doc||(CLOUD.doc={}),local=cloudLocalDoc();
+  for(const k in local){
+    const v=local[k],c=d[k];
+    let ahead;
+    if(k==='best'||k==='gl'||k==='runs')ahead=(parseInt(v,10)||0)>(parseInt(c,10)||0);
+    else if(k==='seen'||k==='seen2'){
+      const have=String(c||'').split(',');
+      ahead=v.split(',').some(function(x){return have.indexOf(x)<0;});
+    }else ahead=c!==v;
+    if(ahead){d[k]=v;cloudPend[k]=v;}
+  }
+  cloudPendSave();
+  return Object.keys(cloudPend).length?cloudPushNow():Promise.resolve();
+}
 function cloudPushNow(){
   if(!cloudTok||!CLOUD.doc)return Promise.resolve();
+  const tok=cloudTok,sent=Object.assign({},cloudPend);
   return cloudAuthed('/api/progress',{method:'PUT',
     body:JSON.stringify({doc:CLOUD.doc})})
     .then(function(j){
+      if(cloudTok!==tok)return;      /* signed out, or another account, since */
+      for(const k in sent)if(cloudPend[k]===sent[k])delete cloudPend[k];
+      cloudPendSave();cloudRetryN=0;
       /* the server hands back the MERGED document, which is how a device that
          posted a stale record learns the better one it just lost to */
-      if(j&&j.doc){CLOUD.doc=j.doc;cloudAdopt(j.doc);}
-    }).catch(function(){});
+      if(j&&j.doc){CLOUD.doc=Object.assign(j.doc,cloudPend);cloudAdopt(j.doc);}
+    }).catch(function(){cloudRetry();});
 }
 function cloudPush(){
   if(runtimeDestroyed)return;
@@ -3881,6 +3942,21 @@ function cloudPush(){
   if(cloudTimer)clearTimeout(cloudTimer);
   cloudTimer=setTimeout(function(){cloudTimer=0;cloudPushNow();},1200);
 }
+/* A request failed. Try the whole exchange again — pull, then offer what is
+   still owed — on a widening interval that stops at five minutes, and at once
+   when the browser reports the network back. Nothing here touches a frame. */
+function cloudRetry(){
+  if(runtimeDestroyed||!cloudTok||cloudRetryT)return;
+  const wait=Math.min(300000,5000*Math.pow(2,cloudRetryN++));
+  cloudRetryT=setTimeout(cloudSync,wait);
+}
+function cloudSync(){
+  if(cloudRetryT){clearTimeout(cloudRetryT);cloudRetryT=0;}
+  if(runtimeDestroyed||!cloudTok)return;
+  cloudReady=cloudPull();
+  cloudReady.then(cloudReconcile);
+}
+function cloudOnline(){if(cloudTok&&(cloudRetryT||Object.keys(cloudPend).length))cloudSync();}
 
 /* Fold a freshly-arrived document into the live game, using the same rules
    loadPrefs uses for a local read. Called after a pull and after a push, so a
@@ -3926,6 +4002,7 @@ function cloudInstallStorage(){
       const kk=String(k).replace(/^cometloop:/,'');
       if(!CLOUD.doc)CLOUD.doc={};
       CLOUD.doc[kk]=String(v);
+      cloudPend[kk]=String(v);cloudPendSave();
       cloudPush();
       return Promise.resolve();
     }
@@ -3946,15 +4023,9 @@ function cloudAdoptSession(j){
      keeping, and the server-side max merge is what makes sending them safe. */
   return cloudReady.then(function(){
     if(!CLOUD.doc)CLOUD.doc={};
-    const local={best:String(REC[MODE].best||0),gl:String(REC[MODE].lvlMax||1),
-      runs:String(G.runs||0)};
-    if(G.didGroove)local.groove='1';
-    if(G.everHopped)local.hopped='1';
-    if(G.everLanded)local.landed='1';
-    const seen=Object.keys(G.seen||{}).join(',');if(seen)local.seen=seen;
-    const seen2=Object.keys(G.seen2||{}).join(',');if(seen2)local.seen2=seen2;
-    for(const k in local)if(CLOUD.doc[k]==null)CLOUD.doc[k]=local[k];
-    else CLOUD.doc[k]=local[k];
+    const local=cloudLocalDoc();
+    for(const k in local){CLOUD.doc[k]=local[k];cloudPend[k]=local[k];}
+    cloudPendSave();
     return cloudPushNow();
   });
 }
@@ -3987,6 +4058,10 @@ function cloudRename(name){
 function cloudSignOut(silent){
   cloudSaveTok(null);
   CLOUD.user=null;CLOUD.doc=null;CLOUD.board=null;
+  /* What was owed was owed to that account. The records themselves stay on
+     this device, and signing in again offers all of them afresh. */
+  cloudPend={};cloudPendSave();cloudRetryN=0;
+  if(cloudRetryT){clearTimeout(cloudRetryT);cloudRetryT=0;}
   cloudRemoveStorage();
   if(!silent)CLOUD.note='signed out — this device keeps its own records';
 }
@@ -4021,6 +4096,7 @@ function cloudSubmit(score,level,secs){
   if(!t)return;
   cloudSaveTok(t);                 /* also restamps the telemetry join */
   CLOUD.user={name:t.name||''};CLOUD.name=t.name||'';
+  cloudPendLoad();
   cloudInstallStorage();
 })();
 
@@ -4344,7 +4420,6 @@ function track(name,props){
       fetch(url,{method:'POST',body:body,keepalive:true}).catch(function(){});
   }catch(e){}
 }
-track('$pageview',{});
 /* Gesture outcomes, counted where each one actually resolves. Deliberately
    NOT counted inside bump(), which also fires when a swipe hits the outermost
    or innermost ring — that is the game answering correctly, not a misread. */
@@ -5105,6 +5180,17 @@ const G={
   deadPips:0,deadSkip:false             /* death-screen reveal sequencing */
 };
 loadPrefs();
+/* THE FIRST EVENT GOES OUT HERE AND NOT WHERE track() IS DEFINED. It used to,
+   and it never arrived: track reads SWIPE_MODE and MODE, which are declared
+   further down the file, so the call threw inside track's own try and every
+   visit began with a pageview that was silently dropped. After loadPrefs it
+   also carries the control scheme this device actually uses. */
+track('$pageview',{});
+/* A restored session settles its pull long after this line, so the records
+   just read are what it compares against. Offer the server whatever this
+   device is ahead on, and hear about it when the network comes back. */
+if(cloudTok&&cloudReady)cloudReady.then(cloudReconcile);
+runtimeListen(window,'online',cloudOnline);
 
 function curR(){
   if(G.hopP>=1)return radiusOf(G.ringI);
@@ -12630,6 +12716,7 @@ function runtimeDestroy(){
   runtimeFrameId=0;
   for(const unsubscribe of runtimeUnsubscribers.splice(0)){try{unsubscribe();}catch(e){}}
   if(cloudTimer){clearTimeout(cloudTimer);cloudTimer=0;cloudPushNow();}
+  if(cloudRetryT){clearTimeout(cloudRetryT);cloudRetryT=0;}
   if(runtimeCloudStorage&&window.storage===runtimeCloudStorage)cloudRemoveStorage();
   runtimeCloudStorage=null;
   pd=null;G.revPend=0;BEATQ.length=0;DROPQ.length=0;
