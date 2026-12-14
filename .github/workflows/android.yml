@@ -1,7 +1,11 @@
 name: Android debug APK
 
+# Packaged only from a main revision that passed every harness: this waits for
+# "check and deploy" to finish instead of racing it on the same push.
 on:
-  push:
+  workflow_run:
+    workflows: [check and deploy]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -14,10 +18,19 @@ concurrency:
 
 jobs:
   android:
+    # A pull request's check run also completes on this trigger; only a passed
+    # push to main, or a deliberate manual run, builds a package.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The revision that was checked, not whatever main has become since.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -42,7 +55,7 @@ jobs:
       - name: Upload Android test app
         uses: actions/upload-artifact@v4
         with:
-          name: cosmo-android-debug-${{ github.sha }}
+          name: cosmo-android-debug-${{ github.event.workflow_run.head_sha || github.sha }}
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
