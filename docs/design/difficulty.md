@@ -133,6 +133,30 @@ the finale and a black hole, and never appears in the lab. The mirror leaves
 its stars for the player, as it does the star trail's. The tally is per run
 and is not saved.
 
+### The star atlas
+
+A finished constellation finds something. `ATLAS` holds 24 named figures,
+four for each level, each a five-point shape and a five-note motif in the
+level's own scale. `atlasPick` chooses the first figure the level still
+hides; once all four are found they come round again. On completion the
+figure draws itself, link by link, into one of four places outside the arena
+and stays for the run (`G.conSky`); its name and the atlas count show above
+the arena for about three seconds. Each star caught plays the next note of
+the motif, and the finished figure plays all five and signs off an octave up,
+so the tune is assembled by the same act as the picture. With sound off the
+picture and the name still carry it.
+
+A find is saved under `cometloop:atlas` as a sorted list of figure indices
+(`atlasKeep`); entries must only ever be appended to `ATLAS`. The read
+ignores anything that is not an exact valid index. It is device-local: it is
+not part of the cloud document, so it does not follow an account to another
+device yet. The lab cannot write it. The title screen draws the atlas between
+the wordmark and the buttons once at least one figure is found: found figures
+with their links, unfound ones as loose stars with no lines.
+
+The figure laid on the board is still shaped by where the comet was; the
+atlas shape is what it becomes in the sky. Names and shapes are original.
+
 Levels 1-3, the lab, the intro and the black hole never rest. The window is a
 fixed shape on the level clock, not a reaction to how the player is doing, so
 it can be learned and it cannot be farmed. Whether nine in thirty is the right

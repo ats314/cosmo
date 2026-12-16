@@ -200,3 +200,6 @@ be checked again after any change to the blob library or the store.
 - **Names are not unique**, deliberately: uniqueness means telling a stranger
   which names are taken, a rejection on the one screen that has to be
   frictionless, and an index to keep consistent.
+
+
+The star atlas (`cometloop:atlas`) is device-local and is not part of the synced document.

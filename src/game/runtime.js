@@ -3726,6 +3726,7 @@ function loadPrefs(){
   /* Whether this human has ever landed a hop — the rehearsal only interrupts
      a run for someone the gesture has never once worked for. */
   if(readLocal('cometloop:hopped')==='1')G.everHopped=true;
+  atlasLoad();
   if(readLocal('cometloop:landed')==='1')G.everLanded=true;
   const st=parseInt(readLocal('cometloop:struggle'),10);
   if(!isNaN(st))G.struggle=st;
@@ -4707,6 +4708,73 @@ function breathing(){
    of what a chill game has instead of pressure. No new input: the stars are
    ordinary stars, caught the ordinary way, and pay the ordinary way too. */
 const CON_N=5,CON_SECS=BREATH_REST,CON_STEP=1.05,CON_PAY=30;
+/* ---------- THE STAR ATLAS ----------
+   A finished constellation is not a number. Each level's sky holds four named
+   figures, twenty-four in all, and finishing a constellation finds the next
+   one that level still hides: it is drawn into the sky where it lives, named,
+   and kept on this device. The title screen shows the atlas filling in, with
+   the unfound figures present only as loose stars, so there is always a
+   visible somewhere-else to go. This is the voyage's map.
+
+   Each figure also has a five-note motif. The stars play it in the order
+   they are caught, so the tune is assembled by the same act that assembles
+   the picture, and a finished figure plays whole. Degrees index PENT, the
+   level's own scale, so every motif is in key wherever it is found.
+
+   p: five points in a unit box, joined in order. m: five PENT degrees.
+   Entry i belongs to level floor(i/4)+1. Append; never reorder: the saved
+   atlas is a list of these indices. */
+const ATLAS=[
+ {n:'THE KITE',        p:[[.50,.05],[.85,.40],[.50,.62],[.15,.40],[.50,.98]], m:[0,2,4,2,5]},
+ {n:'THE LANTERN',     p:[[.50,.02],[.50,.30],[.80,.55],[.50,.95],[.22,.55]], m:[4,2,3,0,2]},
+ {n:'THE FIRST STEP',  p:[[.05,.90],[.35,.90],[.35,.50],[.70,.50],[.95,.10]], m:[0,1,2,3,5]},
+ {n:'THE OPEN HAND',   p:[[.10,.35],[.30,.90],[.50,.20],[.70,.90],[.92,.30]], m:[2,0,4,0,5]},
+ {n:'THE HARP',        p:[[.20,.95],[.15,.10],[.60,.02],[.90,.45],[.25,.92]], m:[5,4,3,2,4]},
+ {n:'THE SPIRAL STAIR',p:[[.50,.55],[.68,.38],[.42,.18],[.14,.50],[.55,.95]], m:[0,2,1,3,2]},
+ {n:'THE TWIN OARS',   p:[[.05,.10],[.45,.60],[.50,.98],[.55,.60],[.95,.10]], m:[4,2,0,2,4]},
+ {n:'THE CROWN',       p:[[.05,.85],[.20,.20],[.50,.60],[.80,.20],[.95,.85]], m:[2,5,3,5,2]},
+ {n:'THE HERON',       p:[[.85,.05],[.62,.22],[.45,.55],[.50,.98],[.12,.62]], m:[6,5,3,0,2]},
+ {n:'THE COMPASS',     p:[[.50,.02],[.60,.50],[.98,.55],[.42,.62],[.50,.98]], m:[3,4,6,4,0]},
+ {n:'THE SAIL',        p:[[.30,.02],[.30,.80],[.95,.78],[.30,.10],[.05,.95]], m:[5,2,4,5,1]},
+ {n:'THE LONG RIVER',  p:[[.02,.15],[.30,.40],[.50,.30],[.70,.65],[.98,.85]], m:[5,4,3,2,0]},
+ {n:'THE KEYHOLE',     p:[[.50,.05],[.78,.30],[.58,.52],[.72,.95],[.28,.95]], m:[0,3,1,4,2]},
+ {n:'THE HOURGLASS',   p:[[.15,.05],[.85,.05],[.50,.50],[.85,.95],[.15,.95]], m:[6,5,3,1,0]},
+ {n:'THE DIVER',       p:[[.10,.08],[.40,.20],[.62,.45],[.75,.72],[.92,.98]], m:[7,5,4,2,0]},
+ {n:'THE LAST LIGHTHOUSE',p:[[.38,.98],[.44,.30],[.50,.02],[.56,.30],[.95,.18]], m:[0,4,7,4,6]},
+ {n:'THE EMBER',       p:[[.50,.98],[.20,.62],[.42,.40],[.50,.02],[.80,.62]], m:[1,3,5,7,5]},
+ {n:'THE FOX',         p:[[.08,.10],[.30,.42],[.50,.30],[.70,.42],[.92,.10]], m:[4,3,4,3,6]},
+ {n:'THE ARROW HOME',  p:[[.05,.88],[.75,.25],[.50,.15],[.92,.08],[.84,.50]], m:[0,2,4,7,5]},
+ {n:'THE RED BRIDGE',  p:[[.02,.80],[.25,.35],[.50,.22],[.75,.35],[.98,.80]], m:[2,4,5,4,2]},
+ {n:'THE SLEEPER',     p:[[.05,.60],[.30,.50],[.55,.58],[.78,.45],[.95,.52]], m:[2,1,2,0,1]},
+ {n:'THE QUIET BELL',  p:[[.50,.02],[.25,.45],[.15,.85],[.85,.85],[.50,.98]], m:[5,3,2,0,0]},
+ {n:'THE WAVE',        p:[[.02,.70],[.28,.25],[.50,.55],[.74,.15],[.98,.62]], m:[0,4,2,6,3]},
+ {n:'THE FAR SHORE',   p:[[.02,.45],[.26,.52],[.50,.40],[.74,.50],[.98,.38]], m:[7,5,4,2,0]}
+];
+const ATLAS_PER=4,ATLAS_KEY='cometloop:atlas';
+let atlasFound={};
+function atlasLoad(){
+  atlasFound={};
+  const raw=readLocal(ATLAS_KEY);
+  if(!raw)return;
+  for(const part of String(raw).split(',')){
+    const i=parseInt(part,10);
+    if(i>=0&&i<ATLAS.length&&String(i)===part)atlasFound[i]=1;
+  }
+}
+function atlasCount(){return Object.keys(atlasFound).length;}
+/* The next figure this level still hides; once all four are found, they come
+   round again so a constellation always has a name and a tune. */
+function atlasPick(level){
+  const base=(Math.max(1,Math.min(ATLAS.length/ATLAS_PER,level||1))-1)*ATLAS_PER;
+  for(let k=0;k<ATLAS_PER;k++)if(!atlasFound[base+k])return base+k;
+  return base+(G.cons%ATLAS_PER);
+}
+function atlasKeep(id){
+  if(LAB.on||atlasFound[id]||!ATLAS[id])return false;
+  atlasFound[id]=1;
+  savePref(ATLAS_KEY,Object.keys(atlasFound).map(Number).sort(function(a,b){return a-b;}).join(','));
+  return true;
+}
 function conReady(){
   return !LAB.on&&!G.intro&&!bhActive()&&!FIN.on&&!starfallActive()&&G.teach<=0&&G.state==='playing';
 }
@@ -4718,25 +4786,36 @@ function layConstellation(){
     pts.push({a:a,ring:ring,got:false});
     G.stars.push({a:a,ring:ring,t:0,life:CON_SECS,con:true,conI:i});
   }
-  G.con={pts:pts,got:0,t:0,done:0,pay:0};
+  G.con={pts:pts,got:0,t:0,done:0,pay:0,fig:atlasPick(G.level||1),fresh:false};
   say('Constellation: catch all five linked stars',2,3);
   cueTone(function(w){for(let k=0;k<CON_N;k++)note(PENT[2+k],AC.currentTime+w+k*S16,0.16,'sine',0.018,2400,0);});
 }
 function conCatch(s){
   const c=G.con;if(!c||c.done||!c.pts[s.conI]||c.pts[s.conI].got)return;
   c.pts[s.conI].got=true;c.got++;
-  if(c.got<CON_N)return;
+  const motif=ATLAS[c.fig].m;
+  if(c.got<CON_N){
+    const deg=motif[c.got-1];
+    cueTone(function(w){note(PENT[deg]*2,AC.currentTime+w,0.30,'sine',0.022,3200,0);});
+    return;
+  }
   c.done=1;c.t=0;c.pay=CON_PAY*(G.level||1);
+  c.fresh=atlasKeep(c.fig);
+  if(G.conSky.indexOf(c.fig)<0)G.conSky.push(c.fig);
   G.cons++;G.score+=c.pay;G.scorePop=1;
   popup(cx,cy+radiusOf(0)*AY+30*u,'CONSTELLATION +'+c.pay,COL.ember);
-  cueTone(function(w){for(let k=0;k<4;k++)note(PENT[4+k*2],AC.currentTime+w+k*S16,0.34,'triangle',0.026,2600,0);});
+  /* the whole motif, then its last note an octave up: the figure signs itself */
+  cueTone(function(w){
+    for(let k=0;k<CON_N;k++)note(PENT[motif[k]]*2,AC.currentTime+w+k*S16,0.30,'triangle',0.024,2800,0);
+    note(PENT[motif[CON_N-1]]*4,AC.currentTime+w+CON_N*S16,0.7,'sine',0.020,3600,0);
+  });
 }
 function conTick(dt){
   const c=G.con;
   if(bhActive())return;
   if(c){
     c.t+=dt;
-    if(c.done){if(c.t>(c.done>0?1.8:0.7))G.con=null;return;}
+    if(c.done){if(c.t>(c.done>0?3.2:0.7))G.con=null;return;}
     let left=0;for(const s of G.stars)if(s.con)left++;
     if(left+c.got<CON_N){
       /* One faded or was swept away with the board: the figure cannot be
@@ -5241,7 +5320,7 @@ const G={
   dropsEarned:0,loopN:0,nearN:0,bestCombo:0,holdTimeout:false, /* play-style aggregates for run_ended */
   stars:[],spikes:[],pows:[],parts:[],trail:[],rings:[],pops:[],arcs:[],laps:[],novas:[],
   stop:0, /* hitstop: freezes the comet while the celebration plays */
-  con:null,conCycle:-1,cons:0,
+  con:null,conCycle:-1,cons:0,conSky:[],
   starT:0.6,spikeT:1.2,powT:6,powN:0,introN:0,shake:0,tier:0,banner:null,featT:0,
   sauT:0,   /* earliest G.t another saucer may arrive — see saucerOK */
   runs:0,didReverse:false,didHop:false,didLap:false,
@@ -6483,7 +6562,7 @@ function startGame(){
      run: powN keeps counting this level's placements for pacing and telemetry,
      while introN is the only thing the trio branch reads — so level 2 of a
      climb opens with the hypernova guarantee, not a re-run of the syllabus */
-  if(!carried){G.introN=0;G.cons=0;}
+  if(!carried){G.introN=0;G.cons=0;G.conSky=[];}
   G.con=null;G.conCycle=-1;
   G.sauT=0;
   if(G.level>=2||LAB.on){
@@ -11147,6 +11226,39 @@ function pfxRingArc(rr,a0,a1){
    still waiting are faint and dashed; a link between two caught stars is a
    solid line, so progress is the picture filling in. Completed figures are
    kept as small marks above the arena for the rest of the run. */
+const ATLAS_SLOTS=[[.16,.205],[.84,.225],[.14,.845],[.86,.845]];
+/* One figure in a box. reveal 0..1 draws the links in order; an unfound
+   figure is its stars alone, with no lines to give the shape away. */
+function atlasFigure(id,x,y,w,h,al,reveal,found){
+  const f=ATLAS[id];if(!f||al<=0)return;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation='lighter';
+  const q=f.p.map(function(pt){return [x+pt[0]*w,y+pt[1]*h];}),s0=Math.max(0.6,w/58);
+  if(found){
+    ctx.strokeStyle=COL.ember;ctx.lineWidth=1.15*s0;ctx.globalAlpha=al*0.75;
+    const span=reveal*(q.length-1);
+    ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);
+    for(let i=1;i<q.length;i++){
+      const k=Math.max(0,Math.min(1,span-(i-1)));if(k<=0)break;
+      ctx.lineTo(q[i-1][0]+(q[i][0]-q[i-1][0])*k,q[i-1][1]+(q[i][1]-q[i-1][1])*k);
+    }
+    ctx.stroke();
+  }
+  ctx.fillStyle=found?'#fff6d0':'#aebfe0';
+  for(let i=0;i<q.length;i++){
+    if(found&&i>reveal*(q.length-1)+0.001)continue;
+    ctx.globalAlpha=al*(found?1:0.7);
+    ctx.beginPath();ctx.arc(q[i][0],q[i][1],(found?1.9:1.4)*s0,0,TAU);ctx.fill();
+  }
+  ctx.restore();
+}
+/* The title screen's atlas: one row per level, four figures a row. */
+function atlasChart(x,y,w,h){
+  const rows=ATLAS.length/ATLAS_PER,cw=w/ATLAS_PER,rh=h/rows,sz=Math.min(cw*0.62,rh*0.74);
+  for(let i=0;i<ATLAS.length;i++){
+    const col=i%ATLAS_PER,row=Math.floor(i/ATLAS_PER);
+    atlasFigure(i,x+col*cw+(cw-sz)/2,y+row*rh+(rh-sz)/2,sz,sz,0.9,1,!!atlasFound[i]);
+  }
+}
 function pfxConDraw(){
   const c=G.con,vt=RM?0:G.vt;
   ctx.save();ctx.lineCap='round';ctx.globalCompositeOperation='lighter';
@@ -11171,17 +11283,23 @@ function pfxConDraw(){
       ctx.lineTo(q[i][0],q[i][1]+r);ctx.lineTo(q[i][0]-r*0.45,q[i][1]);ctx.closePath();ctx.fill();
     }
   }
-  if(G.cons>0){
-    /* the run's tally: one small three-star figure per constellation kept */
-    const n=Math.min(G.cons,8),gap=17*u,y=cy-radiusOf(0)*AY-20*u,x0=cx-(n-1)*gap/2;
-    const fresh=c&&c.done>0?Math.max(0,1-c.t/1.2):0;
-    ctx.strokeStyle=COL.ember;ctx.fillStyle='#fff1b5';ctx.lineWidth=1*u;
-    for(let i=0;i<n;i++){
-      const x=x0+i*gap,hot=i===n-1?fresh:0,k=1+0.6*hot;
-      ctx.globalAlpha=0.55+0.45*hot;
-      ctx.beginPath();ctx.moveTo(x-5*u*k,y+3*u*k);ctx.lineTo(x,y-4*u*k);ctx.lineTo(x+5*u*k,y+2*u*k);ctx.stroke();
-      for(const d of [[-5,3],[0,-4],[5,2]]){ctx.beginPath();ctx.arc(x+d[0]*u*k,y+d[1]*u*k,1.5*u*k,0,TAU);ctx.fill();}
-    }
+  /* THE SKY KEEPS THEM. Every figure finished this run stands where it lives,
+     in one of four places outside the arena, faint enough to be sky. The one
+     just finished draws itself in, link by link, under its name. */
+  for(const id of G.conSky){
+    const slot=ATLAS_SLOTS[id%ATLAS_PER],sz=58*u;
+    const live=c&&c.done>0&&c.fig===id;
+    atlasFigure(id,W*slot[0]-sz/2,safeTop+(H-safeTop-safeBot)*slot[1]-sz/2,sz,sz,
+      live?0.95-0.45*Math.min(1,Math.max(0,c.t-2.2)):0.5,live?Math.min(1,c.t/1.3):1,true);
+  }
+  if(c&&c.done>0){
+    const al=Math.min(1,c.t/0.25)*Math.min(1,Math.max(0,(3.2-c.t)/0.6));
+    const y=cy-radiusOf(0)*AY-30*u,fig=ATLAS[c.fig];
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=al;
+    ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    text(fig.n,cx,y,fitSz(fig.n,17*u,'800',W-60*u,2.2*u),'800','#fff1b5',2.2*u);
+    const sub=(c.fresh?'NEW IN YOUR ATLAS':'IN YOUR ATLAS')+'   '+atlasCount()+' / '+ATLAS.length;
+    text(sub,cx,y+15*u,9.5*u,'700',c.fresh?'#ffd27a':'#b9c6dc',1.4*u);
   }
   ctx.restore();
 }
@@ -13003,6 +13121,16 @@ function drawHUD(){
       text(String(G.best),ax+44*u,ry+1*u,18*u,'800','#e2f4ff',0);
       ctx.textAlign='right';text('LEVEL '+G.lvlMax,ax+aw,ry,12*u,'700','#a6cddd',1*u);
       ctx.textAlign='center';
+    }
+    if(atlasCount()>0){
+      /* the atlas fills the open sky between the wordmark and the buttons */
+      const ty=ly+lw*.24+52*u,by=wide?H-safeBot-34*u:ay-(G.best>0?58*u:26*u);
+      const tw=Math.min(lw,300*u),th=Math.min(by-ty-20*u,330*u);
+      if(th>=150*u){
+        const tx=heroX-tw/2,oy=ty+(by-ty-20*u-th)/2;
+        text('STAR ATLAS   '+atlasCount()+' / '+ATLAS.length,heroX,oy+4*u,10*u,'700','#ffd27a',1.8*u);
+        atlasChart(tx,oy+20*u,tw,th);
+      }
     }
     G.menuRects=[];G.swipeRect=null;
     G.menuRects.push({x:ax,y:ay,w:aw,h:bh,id:'start'});

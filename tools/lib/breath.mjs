@@ -83,7 +83,7 @@ export function verifyBreath(source) {
     assert.equal(r.run('G.cons'), before[1] + 1, `L${level}: completing the figure did not count`);
     assert.equal(r.run('G.con.pay'), 30 * level, `L${level}: completion pays 30 a level`);
     assert(r.run('G.score') - before[0] >= ordinary + 30 * level, `L${level}: the completion bonus never reached the score`);
-    for (let i = 0; i < 150; i++) { r.run('G.teach=0;G.spikes.length=0;G.shields=3'); r.step(); }
+    for (let i = 0; i < 230; i++) { r.run('G.teach=0;G.spikes.length=0;G.shields=3'); r.step(); }
     assert.equal(r.run('G.con'), null, `L${level}: the finished figure never cleared`);
     assert.equal(r.run('G.cons'), before[1] + 1, `L${level}: one figure counted twice, or a second was laid in the same cycle`);
     cases++;
@@ -113,5 +113,57 @@ export function verifyBreath(source) {
     cases++;
   }
 
-  console.log(`BREATH OK  ${cases} cases: levels ${from}-6 rest ${rest}s in every ${period}s with no new red, earlier levels and the lab never do, and threats return; a five-star constellation on every level's clock pays once when whole and fades when broken`);
+  /* THE STAR ATLAS: what a finished constellation finds, and keeps. */
+  {
+    const r = flightSandbox(source, 311);
+    const atlas = r.run('ATLAS'), per = r.run('ATLAS_PER'), notes = r.run('PENT.length');
+    assert.equal(atlas.length, 6 * per, 'the atlas is four figures for each of six levels');
+    assert.equal(new Set(atlas.map(f => f.n)).size, atlas.length, 'two figures share a name');
+    assert.equal(new Set(atlas.map(f => JSON.stringify(f.p))).size, atlas.length, 'two figures share a shape');
+    for (const f of atlas) {
+      assert(f.p.length === 5 && f.p.every(pt => pt.length === 2 && pt.every(v => v >= 0 && v <= 1)), `${f.n}: five points in the unit box`);
+      assert(f.m.length === 5 && f.m.every(d => Number.isInteger(d) && d >= 0 && d * 1 < notes), `${f.n}: five degrees of the level's scale`);
+    }
+    cases++;
+  }
+  for (const level of [1, 4, 6]) {
+    const r = lay(level);
+    const base = (level - 1) * 4;
+    const finish = () => { const n = r.run('CON_N'); for (let i = 0; i < n; i++) assert(take(r, i), 'a constellation star was not caught'); };
+    const next = cycle => {
+      for (let i = 0; i < 260 && r.run('!!G.con'); i++) { r.run('G.teach=0;G.spikes.length=0;G.shields=3'); r.step(); }
+      /* a fresh cycle at the same early age: a long level-1 run would reach its finale */
+      r.run(`G.started=G.t-${period - rest - 0.05};G.conCycle=-1;G.build=0`);
+      for (let i = 0; i < 90 && !r.run('!!G.con&&!G.con.done'); i++) { r.run('G.teach=0;G.spikes.length=0;G.shields=3'); r.step(); }
+      assert(r.run('!!G.con&&!G.con.done'), `L${level}: cycle ${cycle} laid nothing`);
+    };
+    assert.equal(r.run('G.con.fig'), base, `L${level}: the first constellation is the level's first figure`);
+    finish();
+    assert.equal(r.run('G.con.fresh'), true, `L${level}: a first find was not marked new`);
+    assert.equal(r.run("readLocal('cometloop:atlas')"), String(base), `L${level}: the find was not kept on the device`);
+    for (let k = 1; k < 4; k++) {
+      next(k);
+      assert.equal(r.run('G.con.fig'), base + k, `L${level}: the next constellation did not find the next figure`);
+      finish();
+    }
+    assert.equal(r.run('atlasCount()'), 4, `L${level}: four finds are four figures`);
+    assert.equal(r.run('G.conSky.join()'), [base, base + 1, base + 2, base + 3].join(), `L${level}: the run's sky lost a figure`);
+    next(4);
+    const again = r.run('G.con.fig');
+    assert(again >= base && again < base + 4, `L${level}: a fully charted level named a figure from another level`);
+    finish();
+    assert.equal(r.run('G.con.fresh'), false, `L${level}: a figure already kept was announced as new`);
+    assert.equal(r.run('atlasCount()'), 4, `L${level}: a repeat counted twice`);
+    /* a reload reads back exactly what was written; junk reads as nothing */
+    r.run('atlasFound={};atlasLoad()');
+    assert.equal(r.run('atlasCount()'), 4, `L${level}: the atlas did not survive a reload`);
+    r.run("savePref('cometloop:atlas','3,3,x,99,-1,2.5, 7');atlasLoad()");
+    assert.equal(r.run('Object.keys(atlasFound).join()'), '3', 'a damaged atlas was trusted');
+    r.run("LAB.on=true");
+    assert.equal(r.run('atlasKeep(20)'), false, 'the lab wrote to the atlas');
+    assert.equal(r.run("readLocal('cometloop:atlas')"), '3,3,x,99,-1,2.5, 7', 'the lab touched the saved atlas');
+    cases++;
+  }
+
+  console.log(`BREATH OK  ${cases} cases: levels ${from}-6 rest ${rest}s in every ${period}s with no new red, earlier levels and the lab never do, and threats return; a five-star constellation on every level's clock pays once when whole and fades when broken; each finds the level's next named figure, kept on the device, never from the lab`);
 }
